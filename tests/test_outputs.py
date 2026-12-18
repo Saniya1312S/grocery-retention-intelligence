@@ -181,8 +181,8 @@ def test_powerbi_kit_structure_and_privacy():
         if p.is_file() and p.name != ".gitkeep":
             txt = p.read_text(encoding="utf-8", errors="ignore")
             assert "household_key" not in txt, f"household_key found in {p}"
-            assert not re.search(r"G:" + r"\\", txt), f"G:\\ path found in {p}"
-            assert not re.search(r"C:" + r"\\Users", txt, re.I), f"C:\\Users path found in {p}"
+            assert not re.search(r"G:" + r"\\", txt), f"Drive path found in {p}"
+            assert not re.search(r"C:" + r"\\Users", txt, re.I), f"Local user path found in {p}"
             assert ("AI" + "za") not in txt, f"API key pattern in {p}"
             assert "@gmail.com" not in txt.lower(), f"Personal email found in {p}"
 

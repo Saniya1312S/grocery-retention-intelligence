@@ -20,7 +20,7 @@ Follow these steps to rebuild the three **Grocery Retention Intelligence** pages
 
 ### Step 2: Get the Repository Data
 1. Clone or download the `grocery-retention-intelligence` repository locally.
-2. Copy the full path to the `data\output_aggregated` folder (e.g., `C:\Users\<YourName>\...\grocery-retention-intelligence\data\output_aggregated`).
+2. Copy the full path to the `data\output_aggregated` folder (e.g., `C:\path\to\grocery-retention-intelligence\data\output_aggregated`).
 
 ### Step 3: Load Tables in Power Query
 1. On the **Home** ribbon, click **Transform data** to open Power Query Editor.
