@@ -1,0 +1,15 @@
+risk_level,segment,action,households
+High,Frequent,Reminder of usual categories,8
+High,"High value, slipping","Personal reminder, then a capped offer",19
+High,Low engagement,Reminder of usual categories,194
+High,"Recent, low frequency",Reminder of usual categories,4
+Low,Champions,No extra contact,768
+Low,Frequent,No extra contact,160
+Low,"High value, slipping",No extra contact,273
+Low,Low engagement,No extra contact,117
+Low,"Recent, low frequency",No extra contact,253
+Medium,Champions,"Personal reminder, then a capped offer",7
+Medium,Frequent,Reminder of usual categories,28
+Medium,"High value, slipping","Personal reminder, then a capped offer",72
+Medium,Low engagement,Reminder of usual categories,243
+Medium,"Recent, low frequency",Reminder of usual categories,99
