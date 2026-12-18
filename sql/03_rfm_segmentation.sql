@@ -7,4 +7,5 @@ SELECT household_key,
        COUNT(DISTINCT basket_id) AS frequency,
        SUM(sales_value) AS monetary
 FROM sales
-GROUP BY household_key;
+GROUP BY household_key
+ORDER BY household_key;

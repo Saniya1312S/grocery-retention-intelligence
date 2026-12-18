@@ -35,7 +35,7 @@ SELECT department, commodity_desc,
        ROUND(SUM(discount), 2) AS discount
 FROM sales
 GROUP BY 1, 2
-ORDER BY sales DESC;
+ORDER BY sales DESC, department, commodity_desc;
 
 -- Sales by store
 SELECT store_id,
@@ -43,4 +43,4 @@ SELECT store_id,
        COUNT(DISTINCT basket_id) AS baskets
 FROM sales
 GROUP BY 1
-ORDER BY sales DESC;
+ORDER BY sales DESC, store_id;
