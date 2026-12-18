@@ -1,14 +1,8 @@
 # Raw dunnhumby data & local input (never commit)
 data/input/*
 !data/input/.gitkeep
-transaction_data.csv
+!data/sample/*.csv
 causal_data.csv
-product.csv
-hh_demographic.csv
-campaign_desc.csv
-campaign_table.csv
-coupon.csv
-coupon_redempt.csv
 
 # Private household-level outputs (never commit)
 data/output_private/*
