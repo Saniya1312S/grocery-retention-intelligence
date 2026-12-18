@@ -123,5 +123,25 @@
     "value": 10.1,
     "csv": "ab_test_plan.csv",
     "column": "value"
+  },
+  "redemption_campaigns_count": {
+    "value": 30,
+    "csv": "coupon_redemption.csv",
+    "column": "campaign"
+  },
+  "discount_seg_min_pct": {
+    "value": 15.9,
+    "csv": "discount_by_segment.csv",
+    "column": "discount_pct"
+  },
+  "discount_seg_max_pct": {
+    "value": 17.4,
+    "csv": "discount_by_segment.csv",
+    "column": "discount_pct"
+  },
+  "complete_periods_plotted": {
+    "value": 19,
+    "csv": "kpi_period.csv",
+    "column": "period"
   }
 }
