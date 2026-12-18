@@ -181,6 +181,3 @@ Proposed Phase 2 (calendar dates, SKU margins, delivery/store operations) and Ph
 
 ---
 
-## 16. About Me
-**Saniya Sradkar** — Aspiring Data Analyst focused on turning messy transactional data into explainable retention models, SQL pipelines, and decision-ready stakeholder reports.
-GitHub: [https://github.com/Saniya1312S](https://github.com/Saniya1312S)
