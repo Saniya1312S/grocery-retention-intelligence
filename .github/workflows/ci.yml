@@ -1,0 +1,56 @@
+name: CI — Demo Run on Synthetic Data
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+  schedule:
+    # Weekly demo run on synthetic data
+    - cron: "0 6 * * 1"
+
+permissions:
+  contents: read
+
+jobs:
+  run-pipeline-and-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Execute notebook headlessly on synthetic sample data
+        env:
+          DATA_FOLDER: ./data/sample
+          OUTPUT_FOLDER: ./outputs
+          DRY_RUN: "True"
+        run: |
+          python -m nbconvert --to notebook --execute notebooks/grocery_analytics_final.ipynb --output /tmp/executed_ci.ipynb
+
+      - name: Run pytest verification suite
+        env:
+          OUTPUT_FOLDER: ./outputs
+        run: |
+          pytest -v
+
+      - name: Upload dashboard and Excel artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: demo-retention-reports
+          path: |
+            outputs/dashboards/
+            outputs/retention_report.xlsx
