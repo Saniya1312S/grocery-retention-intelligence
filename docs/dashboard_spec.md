@@ -1,6 +1,6 @@
 # Dashboard Specification
 
-This specification documents the 3-page dashboard-style report generated as 1920x1080 PNGs and a 3-page PDF (`outputs/dashboards/dashboards.pdf` and `docs/images/`), and pairs with the Power BI Desktop build kit in [powerbi/README.md](../powerbi/README.md) (DAX, Power Query, theme, and `1280x720` page specs; the `.pbix` file is built locally by the author and not included yet).
+This specification documents the 3-page dashboard report (`docs/images/` and `dashboards.pdf`), and pairs with the Power BI Desktop build kit in [powerbi/README.md](../powerbi/README.md) (DAX, Power Query, theme, and `1280x720` page specs; the `.pbix` file is built locally by the author and not included yet).
 
 ## Design Standards
 - **Grid & Canvas:** 12-column grid, `#F4F6F5` canvas, `#FFFFFF` cards with `1px` `#D1D9D5` borders, zero gradients/shadows/emojis.

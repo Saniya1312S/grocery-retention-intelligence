@@ -8,13 +8,13 @@
 ![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)
 
 **Tech Stack:** `SQL (DuckDB)` · `Python` · `pandas` · `NumPy` · `scikit-learn` · `matplotlib` · `openpyxl` · `Google Gemini` · `Gmail SMTP` · `pytest` · `GitHub Actions` · `Power BI (build kit: DAX and Power Query)`
-*(Main visuals below are Python-generated 1920x1080 dashboard-style PNG reports; see [powerbi/README.md](powerbi/README.md) for the Power BI Desktop build kit.)*
+*(Power BI Desktop build files are in [powerbi/README.md](powerbi/README.md); the `.pbix` file is built locally by the author and is not included yet.)*
 
 ---
 
 ## 1. The Project in 30 Seconds
 - **Problem:** A grocery retailer needs to know which active households may not buy in the next 30 days, what to suggest to them, and how to prove any outreach actually works.
-- **What I did:** Built an end-to-end Python + DuckDB SQL + scikit-learn pipeline on 2,500 frequent-shopper households (\$8.06M across 275,907 baskets), plus 3 corporate-style PNG/PDF dashboards, fact-checked Gemini summaries, and a dry-run-verified Gmail report.
+- **What I did:** Built an end-to-end Python + DuckDB SQL + scikit-learn pipeline on 2,500 frequent-shopper households (\$8.06M across 275,907 baskets), a Power BI Desktop build kit (`powerbi/`), fact-checked Gemini summaries, and a dry-run-verified Gmail report.
 - **Main result:** A leakage-free risk model beats a simple recency rule (**0.843 vs 0.763 ROC AUC**; **47.4% vs 42.8%** precision in the riskiest 10%), while simple popularity (**55.0%** hit rate@5) beats association rules (**52.5%**) for new-category discovery.
 - **What I would do next:** Run the designed 50/50 controlled A/B pilot (329 treatment vs 345 control Medium/High-risk households) to measure true causal lift before scaling offers.
 
@@ -35,7 +35,7 @@ The pipeline runs in six deterministic steps inside [notebooks/grocery_analytics
 3. **Segment:** Score households on Recency, Frequency, and Monetary value (RFM quartiles 1-4) and track 30-day cohort retention.
 4. **Predict Risk:** Build point-in-time 180-day snapshots for active households (`<= 60` days recency) and train Logistic Regression on earlier periods to predict no purchase in the next 30 days.
 5. **Recommend:** Compare Association Rules, Popularity, and "Buy Again" (a household's own top 5 categories) on the final 90 days.
-6. **Report:** Export aggregated CSVs, a multi-sheet Excel workbook (`retention_report.xlsx`), 3 dashboard PNGs + PDF, an optional Gemini summary, and a Gmail report.
+6. **Report:** Export aggregated CSVs, a multi-sheet Excel workbook (`retention_report.xlsx`), an optional Gemini summary, and a Gmail report, and feed the Power BI Desktop build kit (`powerbi/`).
 
 ---
 
@@ -107,7 +107,8 @@ All expected outcomes below are **hypotheses to test** (or labelled scenarios), 
 | **DuckDB & SQL** | Unified `sales` view, window functions (`RANK`, `LAG`), cohorts, market-basket pairs | Analytical SQL & data modelling |
 | **Python (pandas, NumPy)** | Data profiling, cleaning log, feature engineering, A/B power calculation | Data wrangling & automation |
 | **scikit-learn** | Scaled Logistic Regression, time-split validation, ROC AUC & lift | Propensity / churn modelling |
-| **matplotlib** | 3-page corporate BI-style 1920x1080 PNG & PDF dashboards | Executive data storytelling |
+| **matplotlib** | Exploratory data analysis (EDA) distribution charts | Data exploration |
+| **Power BI (Build Kit)** | Power Query M scripts, DAX measures, theme & page specs (`powerbi/`) | Executive dashboarding |
 | **Google Gemini (`google-genai`)** | Aggregated executive summary with numeric fact-checking | Applied GenAI with guardrails |
 | **Gmail SMTP (`smtplib`)** | HTML email builder with inline dashboards and `< 20 MB` attachment check | Automated stakeholder reporting |
 | **pytest & GitHub Actions** | Headless notebook execution on synthetic data + automated assertions | CI/CD & analytics engineering |

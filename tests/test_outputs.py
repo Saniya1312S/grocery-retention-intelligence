@@ -87,18 +87,15 @@ def test_churn_label_window_boundaries():
 
 
 def test_dashboards_exist_and_dimensions():
-    """Committed and generated dashboard PNGs must be 1920x1080 and non-empty."""
-    dirs_to_check = [REPO_ROOT / "docs" / "images"]
-    if DASH_DIR.exists():
-        dirs_to_check.append(DASH_DIR)
-    for d in dirs_to_check:
-        for fname in ["dashboard_1_sales.png", "dashboard_2_customers_marketing.png", "dashboard_3_product.png"]:
-            p = d / fname
-            assert p.exists() and p.stat().st_size > 0, f"Missing or empty: {p}"
-            with Image.open(p) as im:
-                assert im.size == (1920, 1080), f"{p} has size {im.size}, expected (1920, 1080)"
-        pdf_p = d / "dashboards.pdf"
-        assert pdf_p.exists() and pdf_p.stat().st_size > 0, f"Missing or empty: {pdf_p}"
+    """Committed dashboard PNGs in docs/images must be 1920x1080 and non-empty."""
+    d = REPO_ROOT / "docs" / "images"
+    for fname in ["dashboard_1_sales.png", "dashboard_2_customers_marketing.png", "dashboard_3_product.png"]:
+        p = d / fname
+        assert p.exists() and p.stat().st_size > 0, f"Missing or empty: {p}"
+        with Image.open(p) as im:
+            assert im.size == (1920, 1080), f"{p} has size {im.size}, expected (1920, 1080)"
+    pdf_p = d / "dashboards.pdf"
+    assert pdf_p.exists() and pdf_p.stat().st_size > 0, f"Missing or empty: {pdf_p}"
 
 
 def test_no_secret_like_strings_in_repo():

@@ -47,10 +47,9 @@ jobs:
         run: |
           pytest -v
 
-      - name: Upload dashboard and Excel artifacts
+      - name: Upload Excel report artifact
         uses: actions/upload-artifact@v4
         with:
           name: demo-retention-reports
           path: |
-            outputs/dashboards/
             outputs/retention_report.xlsx

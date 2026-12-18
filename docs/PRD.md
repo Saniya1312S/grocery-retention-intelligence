@@ -36,7 +36,7 @@ In premium grocery and quick-commerce, customer acquisition costs are high while
 - **Specific:** Rank active households (`<= 60` days since last purchase) by 30-day no-purchase probability, pair each with personalised staple or popular category suggestions, and separate 255 dormant households (60+ days inactive) into a dedicated win-back track.
 - **Measurable:** Beat the simple recency baseline on ROC AUC (achieved **0.843 vs 0.763**) and top-10% precision (achieved **47.4% vs 42.8%**), and benchmark recommenders on 90-day holdout hit rate@5 and precision@5.
 - **Achievable:** Run end-to-end inside a single, explainable Python + DuckDB + scikit-learn notebook with deterministic SQL ordering and automated CI checks.
-- **Relevant:** Deliver executive-ready 3-page PNG/PDF dashboards, an Excel workbook, and a dry-run-verified weekly Gmail summary without exposing household-level identifiers.
+- **Relevant:** Deliver an Excel workbook (`retention_report.xlsx`), a Power BI Desktop build kit (`powerbi/`), and a dry-run-verified weekly Gmail summary without exposing household-level identifiers.
 - **Time-bound:** Evaluate risk over a strict 30-day forward window and design a 30-day controlled A/B pilot.
 
 ### KPI Definitions & Formulas
@@ -72,7 +72,7 @@ In premium grocery and quick-commerce, customer acquisition costs are high while
 
 ### In Scope
 - Deterministic Python + DuckDB SQL notebook (`notebooks/grocery_analytics_final.ipynb`) running in both Google Colab and headless CI on synthetic sample data (`data/sample/`).
-- 3-page corporate BI-style PNG dashboards (1920x1080, 150 DPI) + `dashboards.pdf` + `retention_report.xlsx`.
+- Power BI Desktop build kit (`powerbi/`: Power Query M, DAX measures, JSON theme, page specs, `validation_values.csv`) + `retention_report.xlsx`.
 - Fact-checked Gemini executive summary (optional, skipped without key) and Gmail SMTP HTML report (`DRY_RUN=True` tested).
 
 ### Out of Scope
@@ -94,7 +94,7 @@ In premium grocery and quick-commerce, customer acquisition costs are high while
 | **BR-04** | Protect household privacy across all shared outputs | Critical | Automated assertions verify zero `household_key` in `data/output_aggregated/` |
 | **FR-01** | Dual-mode execution (`IN_COLAB` vs local/CI) | High | Notebook runs headlessly on `data/sample/` via `nbconvert --execute` with exit code 0 |
 | **FR-02** | Deterministic SQL & RFM outputs | High | Two consecutive full raw-data runs produce byte-identical aggregated CSVs |
-| **FR-03** | Render 3-page 1920x1080 dashboard PNGs & PDF | High | All 3 PNGs pass visual inspection at 100% zoom and ~900px preview |
+| **FR-03** | Provide Power BI build kit & visual specs | High | All `powerbi/` files pass schema, DAX reference, and `validation_values.csv` checks |
 | **FR-04** | Dry-run-verified Gmail SMTP report builder | Medium | `DRY_RUN=True` validates subject, 3 inline `cid` PNGs, 2 attachments, and `< 20 MB` limit |
 | **FR-05** | Numeric fact-checking on Gemini AI text | Medium | Every number > 5 in AI output not found in `facts` is flagged for manual review |
 
@@ -166,7 +166,7 @@ DuckDB executes all analytical queries against a unified `sales` view (`sql/01_s
 ---
 
 ## 10. Dashboard Specification & Visual Outputs
-Three 1920x1080 dashboard-style PNG reports (`dashboards.pdf` and `docs/images/`) are generated directly from aggregated tables. In addition, a complete **Power BI Desktop Build Kit** (`powerbi/`) provides Power Query M scripts, DAX measures, a JSON theme, `1280x720` page specs, and `validation_values.csv` so the same three pages can be rebuilt locally in Power BI Desktop (the `.pbix` file is built locally by the author and is not included yet).
+Three dashboard views (`docs/images/`) are paired with a complete **Power BI Desktop Build Kit** (`powerbi/`) providing Power Query M scripts, DAX measures, a JSON theme, `1280x720` page specs, and `validation_values.csv` so the same three pages can be rebuilt locally in Power BI Desktop (the `.pbix` file is built locally by the author and is not included yet).
 
 ![Figure 4: Dashboard Page 1 — Sales Overview](docs/images/dashboard_1_sales.png)
 
