@@ -2,7 +2,7 @@
 
 **Predicting 30-day grocery purchase risk, benchmarking product suggestions, and automating stakeholder-ready PNG/PDF & email reports from a single reproducible notebook.**
 
-[![CI](https://github.com/saniyasradkar/grocery-retention-intelligence/actions/workflows/ci.yml/badge.svg)](https://github.com/saniyasradkar/grocery-retention-intelligence/actions/workflows/ci.yml)
+[![CI](https://github.com/Saniya1312S/grocery-retention-intelligence/actions/workflows/ci.yml/badge.svg)](https://github.com/Saniya1312S/grocery-retention-intelligence/actions/workflows/ci.yml)
 ![Python](https://img.shields.io/badge/Python-3.10%2B-1B4332)
 ![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)
 
@@ -183,4 +183,4 @@ Proposed Phase 2 (calendar dates, SKU margins, delivery/store operations) and Ph
 
 ## 16. About Me
 **Saniya Sradkar** — Aspiring Data Analyst focused on turning messy transactional data into explainable retention models, SQL pipelines, and decision-ready stakeholder reports.
-GitHub: [https://github.com/saniyasradkar](https://github.com/saniyasradkar)
+GitHub: [https://github.com/Saniya1312S](https://github.com/Saniya1312S)
