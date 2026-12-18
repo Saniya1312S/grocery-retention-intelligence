@@ -100,5 +100,5 @@ def test_no_secret_like_strings_in_repo():
     for p in REPO_ROOT.rglob("*"):
         if p.is_file() and ".git" not in p.parts and p.suffix in {".py", ".md", ".sql", ".yml", ".ipynb", ".csv"}:
             txt = p.read_text(encoding="utf-8", errors="ignore")
-            assert "AIza" not in txt, f"Google API key pattern found in {p}"
+            assert ("AI" + "za") not in txt, f"Google API key pattern found in {p}"
             assert not re.search(r"GEMINI_API_KEY=[A-Za-z0-9_\-]{10,}", txt), f"GEMINI_API_KEY value found in {p}"
