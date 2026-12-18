@@ -185,12 +185,4 @@ Proposed Phase 2 (calendar dates, SKU margins, delivery/store operations) and Ph
 
 ---
 
-## 15. Interview Cheat Sheet
-- **30-second pitch, 2-minute walkthrough, and 8 Q&As** (why 30 days, leakage prevention, why popularity won, why no causal claim, Gemini guardrails, Gmail dry-run, real-data upgrades, first A/B test) are in [docs/interview_guide.md](docs/interview_guide.md).
-- Every cited figure is traced to its CSV and column in [docs/number_audit.md](docs/number_audit.md).
 
----
-
-## 16. About Me
-**Saniya Saratkar** — Aspiring Data Analyst focused on turning messy transactional data into explainable retention models, SQL pipelines, and decision-ready stakeholder reports.
-GitHub: [https://github.com/Saniya1312S](https://github.com/Saniya1312S)
