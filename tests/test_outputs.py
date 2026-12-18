@@ -154,3 +154,74 @@ def test_dashboard_manifest_matches_csvs():
     assert m["ab_control_households"]["value"] == int(float(ab["Control households"]))
     assert m["ab_baseline_rate_pct"]["value"] == round(float(ab["Expected rate without action %"]), 1)
     assert m["ab_mde_pp"]["value"] == round(float(ab["Smallest detectable difference (percentage points)"]), 1)
+
+    cr = pd.read_csv(AGG_DIR / "coupon_redemption.csv")
+    assert m["redemption_campaigns_count"]["value"] == int(cr["campaign"].nunique())
+    ds = pd.read_csv(AGG_DIR / "discount_by_segment.csv")
+    assert m["discount_seg_min_pct"]["value"] == round(float(ds["discount_pct"].min()), 1)
+    assert m["discount_seg_max_pct"]["value"] == round(float(ds["discount_pct"].max()), 1)
+    kp = pd.read_csv(AGG_DIR / "kpi_period.csv")
+    assert m["complete_periods_plotted"]["value"] == int(len(kp[(kp["period"] >= 5) & (kp["days_in_period"] == 30)]))
+
+
+def test_powerbi_kit_structure_and_privacy():
+    """Verify all required powerbi/ files exist and contain no household_key, local paths, or secrets."""
+    pbi = REPO_ROOT / "powerbi"
+    required_files = [
+        "README.md", "BUILD_GUIDE.md", "powerquery/load_tables.m", "model/data_model.md",
+        "dax/measures.dax", "dax/calculated_columns.dax", "theme/grocery_theme.json",
+        "pages/page1_sales.md", "pages/page2_customers_marketing.md", "pages/page3_product.md",
+        "validation/validation_values.csv", "validation/VALIDATION_CHECKLIST.md",
+        "screenshots/README.md", "screenshots/.gitkeep",
+    ]
+    for rel in required_files:
+        assert (pbi / rel).exists(), f"Missing Power BI kit file: powerbi/{rel}"
+
+    for p in pbi.rglob("*"):
+        if p.is_file() and p.name != ".gitkeep":
+            txt = p.read_text(encoding="utf-8", errors="ignore")
+            assert "household_key" not in txt, f"household_key found in {p}"
+            assert not re.search(r"G:\\\\", txt), f"G:\\ path found in {p}"
+            assert not re.search(r"C:\\\\Users", txt, re.I), f"C:\\Users path found in {p}"
+            assert ("AI" + "za") not in txt, f"API key pattern in {p}"
+            assert "@gmail.com" not in txt.lower(), f"Personal email found in {p}"
+
+
+def test_powerbi_theme_and_dax_references():
+    """Verify Power BI theme JSON and every Table[column] & numeric aggregation in DAX."""
+    import json
+    pbi = REPO_ROOT / "powerbi"
+    theme = json.loads((pbi / "theme" / "grocery_theme.json").read_text(encoding="utf-8"))
+    for k in ["name", "dataColors", "background", "foreground", "tableAccent", "good", "neutral", "bad", "textClasses", "visualStyles"]:
+        assert k in theme, f"Missing theme key: {k}"
+
+    csv_dfs = {p.stem: pd.read_csv(p) for p in AGG_DIR.glob("*.csv")}
+    for dax_name in ["measures.dax", "calculated_columns.dax"]:
+        code = "\n".join(
+            l for l in (pbi / "dax" / dax_name).read_text(encoding="utf-8").splitlines()
+            if not l.lstrip().startswith("//")
+        )
+        for tbl, col in re.findall(r"([A-Za-z_][A-Za-z0-9_]*)\[([A-Za-z0-9_]+)\]", code):
+            assert tbl in csv_dfs, f"Unknown table '{tbl}' in {dax_name}"
+            assert col in csv_dfs[tbl].columns, f"Unknown column '{tbl}[{col}]' in {dax_name}"
+        for tbl, col in re.findall(r"\b(?:SUM|AVERAGE|MIN|MAX)\(\s*([A-Za-z_][A-Za-z0-9_]*)\[([A-Za-z0-9_]+)\]\s*\)", code):
+            assert pd.api.types.is_numeric_dtype(csv_dfs[tbl][col]), f"Non-numeric {tbl}[{col}] in {dax_name}"
+        assert code.count("(") == code.count(")")
+        assert code.count('"') % 2 == 0
+
+
+def test_powerbi_validation_values_match_csvs():
+    """Verify powerbi/validation/validation_values.csv matches pandas recomputations from aggregated CSVs."""
+    val_df = pd.read_csv(REPO_ROOT / "powerbi" / "validation" / "validation_values.csv").set_index("measure")["expected_value"]
+    kpi = pd.read_csv(AGG_DIR / "kpi_overall.csv").iloc[0]
+    cr = pd.read_csv(AGG_DIR / "coupon_redemption.csv")
+    ds = pd.read_csv(AGG_DIR / "discount_by_segment.csv")
+    ab = pd.read_csv(AGG_DIR / "ab_test_plan.csv").set_index("item")["value"]
+
+    assert round(float(val_df["Total Sales"]), 2) == round(float(kpi["total_sales"]), 2)
+    assert int(val_df["Baskets"]) == int(kpi["baskets"])
+    assert round(float(val_df["Discount Rate"]), 1) == round(100 * float(kpi["total_discount"]) / (float(kpi["total_sales"]) + float(kpi["total_discount"])), 1)
+    assert int(val_df["Campaigns Counted"]) == int(cr["campaign"].nunique())
+    assert round(float(val_df["Discount Min %"]), 1) == round(float(ds["discount_pct"].min()), 1)
+    assert round(float(val_df["Discount Max %"]), 1) == round(float(ds["discount_pct"].max()), 1)
+    assert round(float(val_df["AB Baseline Rate"]), 1) == round(float(ab["Expected rate without action %"]), 1)
