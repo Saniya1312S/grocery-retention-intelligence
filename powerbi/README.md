@@ -4,13 +4,13 @@ This folder contains everything needed to rebuild the three **Grocery Retention 
 
 > **Honest Status:** DAX written and logic-checked; **not executed in Power BI Desktop**; `.pbix` not included.
 
-> **Placeholder Path & Mixed-Type Note:** `FolderPath` in `powerquery/load_tables.m` uses a generic placeholder (`C:\path\to\...`), never a personal path. Mixed-type columns such as `ab_test_plan[value]` intentionally load as `Text.Type` in Power Query and are parsed with `VALUE(SELECTEDVALUE(...))` in DAX.
+> **Placeholder Path Note:** `FolderPath` in `powerquery/load_tables.m` uses a generic placeholder (`C:\path\to\...`), never a personal path.
 
 ## Artifact Status
 
 | Component | Status | File |
 |---|---|---|
-| Power Query M Scripts | Written (17 tables + `FolderPath` parameter) | [powerquery/load_tables.m](powerquery/load_tables.m) |
+| Power Query M Scripts | Written (16 tables + `FolderPath` parameter) | [powerquery/load_tables.m](powerquery/load_tables.m) |
 | Data Model Spec | Written (star-free single-table-per-visual design) | [model/data_model.md](model/data_model.md) |
 | DAX Measures | Written & syntax/column-checked (not run in Power BI) | [dax/measures.dax](dax/measures.dax) |
 | Calculated Columns | Written (1 optional trend filter column) | [dax/calculated_columns.dax](dax/calculated_columns.dax) |

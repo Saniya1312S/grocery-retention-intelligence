@@ -235,26 +235,6 @@ MIN(discount_by_segment[discount_pct])
 Discount Max % =
 MAX(discount_by_segment[discount_pct])
 
-// Treatment group size in planned 50/50 A/B test (Page 3 A/B Plan Card)
-// Format: #,##0
-AB Treatment =
-VALUE(CALCULATE(SELECTEDVALUE(ab_test_plan[value]), ab_test_plan[item] = "Treatment households"))
-
-// Control group size in planned 50/50 A/B test (Page 3 A/B Plan Card)
-// Format: #,##0
-AB Control =
-VALUE(CALCULATE(SELECTEDVALUE(ab_test_plan[value]), ab_test_plan[item] = "Control households"))
-
-// Actual historical Medium+High no-purchase baseline rate (Page 3 A/B Plan Card)
-// Format: 0.0%
-AB Baseline Rate =
-VALUE(CALCULATE(SELECTEDVALUE(ab_test_plan[value]), ab_test_plan[item] = "Expected rate without action %")) / 100
-
-// Smallest detectable difference in percentage points at 80% power, alpha=0.05 (Page 3 A/B Plan Card)
-// Format: 0.0
-AB Smallest Detectable Difference =
-VALUE(CALCULATE(SELECTEDVALUE(ab_test_plan[value]), ab_test_plan[item] = "Smallest detectable difference (percentage points)"))
-
 // Dynamic product recommendation summary text (Page 3 Recommendations Box)
 // Format: Text
 Product Recommendation Text =
@@ -264,4 +244,4 @@ VAR RulHR = FORMAT([Rules Hit Rate], "0.0%")
 RETURN
 "1. Use 'Buy Again' (" & BuyP5 & ") for core replenishment reminders." & UNICHAR(10) &
 "2. Use Popularity (" & PopHR & ") over Rules (" & RulHR & ") for new-category discovery." & UNICHAR(10) &
-"3. Test capped offers only inside the A/B pilot; protect margins."
+"3. Cap deep discounts on low-engagement segments to protect margins."

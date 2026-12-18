@@ -32,7 +32,3 @@ Page 3: Product,P3-C1,Most Popular Precision@5,75.8,buy_again_results.csv,precis
 Page 3: Product,P3-C1,Buy Again Precision@5,79.5,buy_again_results.csv,precision_at_5_pct
 Page 3: Product,P3-C2,Discount Min %,15.9,discount_by_segment.csv,discount_pct
 Page 3: Product,P3-C2,Discount Max %,17.4,discount_by_segment.csv,discount_pct
-Page 3: Product,P3-K1,AB Treatment,329.0,ab_test_plan.csv,value
-Page 3: Product,P3-K1,AB Control,345.0,ab_test_plan.csv,value
-Page 3: Product,P3-K1,AB Baseline Rate,32.6,ab_test_plan.csv,value
-Page 3: Product,P3-K1,AB Smallest Detectable Difference,10.1,ab_test_plan.csv,value

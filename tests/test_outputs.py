@@ -17,7 +17,7 @@ DASH_DIR = OUT_DIR / "dashboards"
 def test_aggregated_outputs_have_no_household_key():
     """Committed aggregated CSVs must never expose household_key."""
     csv_files = list(AGG_DIR.glob("*.csv"))
-    assert len(csv_files) >= 17, "Expected at least 17 aggregated CSVs in data/output_aggregated"
+    assert len(csv_files) >= 16, "Expected at least 16 aggregated CSVs in data/output_aggregated"
     for csv_path in csv_files:
         df = pd.read_csv(csv_path, nrows=5)
         assert "household_key" not in df.columns, f"household_key found in {csv_path.name}"
@@ -146,12 +146,6 @@ def test_dashboard_manifest_matches_csvs():
     assert m["most_popular_precision_at_5_pct"]["value"] == round(float(ba["Most popular 5"]), 1)
     assert m["buy_again_precision_at_5_pct"]["value"] == round(float(ba["Buy again (own top 5)"]), 1)
 
-    ab = pd.read_csv(AGG_DIR / "ab_test_plan.csv").set_index("item")["value"]
-    assert m["ab_treatment_households"]["value"] == int(float(ab["Treatment households"]))
-    assert m["ab_control_households"]["value"] == int(float(ab["Control households"]))
-    assert m["ab_baseline_rate_pct"]["value"] == round(float(ab["Expected rate without action %"]), 1)
-    assert m["ab_mde_pp"]["value"] == round(float(ab["Smallest detectable difference (percentage points)"]), 1)
-
     cr = pd.read_csv(AGG_DIR / "coupon_redemption.csv")
     assert m["redemption_campaigns_count"]["value"] == int(cr["campaign"].nunique())
     ds = pd.read_csv(AGG_DIR / "discount_by_segment.csv")
@@ -213,7 +207,6 @@ def test_powerbi_validation_values_match_csvs():
     kpi = pd.read_csv(AGG_DIR / "kpi_overall.csv").iloc[0]
     cr = pd.read_csv(AGG_DIR / "coupon_redemption.csv")
     ds = pd.read_csv(AGG_DIR / "discount_by_segment.csv")
-    ab = pd.read_csv(AGG_DIR / "ab_test_plan.csv").set_index("item")["value"]
 
     assert round(float(val_df["Total Sales"]), 2) == round(float(kpi["total_sales"]), 2)
     assert int(val_df["Baskets"]) == int(kpi["baskets"])
@@ -221,4 +214,3 @@ def test_powerbi_validation_values_match_csvs():
     assert int(val_df["Campaigns Counted"]) == int(cr["campaign"].nunique())
     assert round(float(val_df["Discount Min %"]), 1) == round(float(ds["discount_pct"].min()), 1)
     assert round(float(val_df["Discount Max %"]), 1) == round(float(ds["discount_pct"].max()), 1)
-    assert round(float(val_df["AB Baseline Rate"]), 1) == round(float(ab["Expected rate without action %"]), 1)

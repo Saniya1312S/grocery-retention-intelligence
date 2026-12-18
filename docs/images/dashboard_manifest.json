@@ -104,26 +104,6 @@
     "csv": "buy_again_results.csv",
     "column": "precision_at_5_pct"
   },
-  "ab_treatment_households": {
-    "value": 329,
-    "csv": "ab_test_plan.csv",
-    "column": "value"
-  },
-  "ab_control_households": {
-    "value": 345,
-    "csv": "ab_test_plan.csv",
-    "column": "value"
-  },
-  "ab_baseline_rate_pct": {
-    "value": 32.6,
-    "csv": "ab_test_plan.csv",
-    "column": "value"
-  },
-  "ab_mde_pp": {
-    "value": 10.1,
-    "csv": "ab_test_plan.csv",
-    "column": "value"
-  },
   "redemption_campaigns_count": {
     "value": 30,
     "csv": "coupon_redemption.csv",

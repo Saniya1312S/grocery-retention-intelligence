@@ -23,4 +23,4 @@ All tables in `data/output_aggregated/` are aggregated and contain **zero** `hou
 - `campaign_results.csv`, `coupon_redemption.csv` — 56-day before vs during campaign spend and coupon redemption rates.
 - `recommendation_results.csv`, `recommendation_rules.csv`, `buy_again_results.csv` — Category recommendation evaluation and association rules.
 - `discount_by_segment.csv`, `discount_by_category.csv` — Discount depth percentages.
-- `risk_summary.csv`, `ab_test_plan.csv`, `cleaning_log.csv`, `key_metrics.csv` — Action counts, A/B power plan, cleaning audit, and KPI summary.
+- `risk_summary.csv`, `cleaning_log.csv`, `key_metrics.csv`, `calibration_check.csv` — Action counts, cleaning audit, KPI summary, and model calibration.

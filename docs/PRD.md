@@ -12,13 +12,13 @@
 | **Author** | Saniya Saratkar |
 | **Date** | 2026-12-18 |
 | **Data Source** | dunnhumby *The Complete Journey* (public, anonymised US frequent-shopper panel) |
-| **Status** | Portfolio & Pre-Pilot Specification (A/B test planned; email dry-run tested) |
+| **Status** | Portfolio Specification (email dry-run tested; live experimentation in Future Scope) |
 
 ### Executive Summary
 Grocery retailers face silent customer attrition: unlike subscription businesses, shoppers do not cancel—they simply reduce trip frequency or stop visiting. Waiting 60+ days to react means the shopping habit is already broken. **Grocery Retention Intelligence** addresses three business questions on 2,500 frequent-shopper households (\$8,057,463.08 net sales across 275,907 baskets):
 1. **Who is at risk of not buying in the next 30 days?** A leakage-free Logistic Regression model achieves **0.843 ROC AUC** and **47.4% precision in the top 10%** (**3.7x lift** over random contact), outperforming a simple recency rule (0.763 ROC AUC, 42.8% precision).
 2. **What should we suggest to them?** Benchmarking on the final 90 days shows **Buy Again** (a household's own top 5 categories) achieves **79.5% precision@5** vs **75.8%** for Most Popular 5, while simple **Popularity** (**55.0%** hit rate@5) beats **Association Rules** (**52.5%**) for new-category discovery.
-3. **How do we prove outreach works?** Historical campaign analysis reveals strong targeting bias across all 29 campaigns (targeted households already spent more before campaigns began), so no causal claim is made. Instead, a **50/50 controlled A/B test plan** (329 Treatment vs 345 Control households, 10.1 percentage-point smallest detectable difference) is specified.
+3. **Why can't historical campaigns prove impact?** Historical campaign analysis reveals strong targeting bias across all 29 campaigns (targeted households already spent more before campaigns began), so no causal claim is made. Live controlled A/B testing is scoped in **Section 15 (Roadmap & Future Scope)**.
 
 ---
 
@@ -37,7 +37,7 @@ In premium grocery and quick-commerce, customer acquisition costs are high while
 - **Measurable:** Beat the simple recency baseline on ROC AUC (achieved **0.843 vs 0.763**) and top-10% precision (achieved **47.4% vs 42.8%**), and benchmark recommenders on 90-day holdout hit rate@5 and precision@5.
 - **Achievable:** Run end-to-end inside a single, explainable Python + DuckDB + scikit-learn notebook with deterministic SQL ordering and automated CI checks.
 - **Relevant:** Deliver an Excel workbook (`retention_report.xlsx`), a Power BI Desktop build kit (`powerbi/`), and a dry-run-verified weekly Gmail summary without exposing household-level identifiers.
-- **Time-bound:** Evaluate risk over a strict 30-day forward window and design a 30-day controlled A/B pilot.
+- **Time-bound:** Evaluate risk over a strict 30-day forward window.
 
 ### KPI Definitions & Formulas
 
@@ -60,7 +60,7 @@ In premium grocery and quick-commerce, customer acquisition costs are high while
 
 | Persona | Core Questions | Key Deliverable Used |
 |---|---|---|
-| **Growth / CRM Manager** | Who is slipping in the next 30 days? Which group gets an offer vs a reminder? | Page 2 Dashboard, Action Summary, A/B Test Plan |
+| **Growth / CRM Manager** | Who is slipping in the next 30 days? Which group gets an offer vs a reminder? | Page 2 Dashboard, Action Summary |
 | **Category Manager** | Which categories drive core sales? Do association rules beat popularity? | Page 1 & Page 3 Dashboards, Category KPIs |
 | **Operations / Store Lead** | Are store-level sales and basket sizes stable across 30-day periods? | `kpi_period.csv`, `kpi_store.csv`, Page 1 Dashboard |
 | **Finance / Margin Lead** | How deep are discounts by segment (15.9%–17.4%) and category? | Page 3 Discount Chart, `discount_by_segment.csv` |
@@ -181,19 +181,16 @@ Three dashboard views (`docs/images/`) are paired with a complete **Power BI Des
 | Priority | Action | Target Group | Success Metric | Hypothesis / Scenario (Not a Proven Result) |
 |---|---|---|---|---|
 | **P1** | Protect Champions with priority service | 775 Champions | 30-day repeat rate & basket value | *Hypothesis:* Frictionless fulfilment retains 60.2% of sales without deeper discounts |
-| **P1** | Launch 50/50 risk-ranked reminder pilot | 674 Medium/High-risk active | 30-day no-purchase rate (32.6% baseline) | *SCENARIO (assumption):* 10.1 pp MDE detectable in 1 cohort; 4.0 pp requires roughly 6 times the sample (about (10.1/4.0)^2; repeated cohorts would reuse the same households) |
+| **P1** | Prioritise High/Medium-risk households | 674 Medium/High-risk active | 30-day no-purchase rate | *Hypothesis:* Early replenishment reminders reduce short-term attrition (close to calibrated: 12.7% vs 12.8%, Brier 0.0893); see Section 15 for live testing |
 | **P2** | Separate dormant win-back track | 255 Dormant (60+ days) | % returning within 30 days | *Hypothesis:* Dedicated win-back avoids subsidising active shoppers |
 | **P2** | Deploy Popularity + Buy Again | All active shoppers | Hit rate@5 (55.0%) & Precision@5 (79.5%) | *Hypothesis:* Simpler rules deliver higher relevance than association rules (52.5%) |
 | **P3** | Audit segment discount depth | Low engagement (17.3%) & Frequent (17.1%) | Margin-adjusted discount % | *Hypothesis:* Capping non-targeted discounts improves net contribution |
 
 ---
 
-## 12. A/B Test Design (Plan Only — Not Yet Executed)
-- **Groups:** 50/50 random split (fixed seed `42`) of Medium-risk (449) and High-risk (225) active households -> **329 Treatment** vs **345 Control** (`ab_test_plan.csv`).
-- **Primary Metric:** 30-day no-purchase rate (actual historical Medium+High baseline: **32.6%** from `calibration_check.csv` / `ab_test_plan.csv`; lower is better).
-- **Minimum Detectable Effect (MDE):** **10.1 percentage points** (`2.8 * sqrt(p * (1 - p) * (1/n1 + 1/n2))`, where the `2.8` factor approximates 5% two-sided significance and 80% statistical power).
+## 12. Model Calibration & Action Prioritisation
 - **Calibration Check:** The model is close to calibrated on the test period (12.7% predicted vs 12.8% actual; 4,495 rows from 2 snapshots, rows not independent), with a Brier score of **0.0893** (Low: 4.5% vs 4.3%; Medium: 24.8% vs 25.7%; High: 45.4% vs 46.4%).
-- **Guardrails & Operational Discipline:** No early peeking before day 30; isolate test households from overlapping promotions; monitor discount cost and opt-out rates.
+- **Prioritised Action List:** Active households are grouped into High (`225`), Medium (`449`), and Low (`1,571`) risk bands with tailored category suggestions, while `255` dormant households (60+ days inactive) are separated into a win-back list. Live controlled testing is scoped in Section 15.
 
 ---
 
@@ -215,7 +212,7 @@ Three dashboard views (`docs/images/`) are paired with a complete **Power BI Des
 
 ## 15. Roadmap & Future Scope (Proposed Options Only)
 - **Phase 2 (Real Company Data):** Calendar timestamps for seasonality, SKU-level gross margin, and store/delivery operational metrics (stockouts, late deliveries).
-- **Phase 3 (Advanced & Enterprise):** Causal uplift modelling, automated CRM journeys, perishables demand forecasting, experimentation platform integration, and enterprise deployment of the locally built Power BI Desktop report (`powerbi/`) to **Power BI Service** and **SharePoint**.
+- **Phase 3 (Advanced & Enterprise):** **Controlled A/B Testing & Experimentation** (50/50 Treatment vs Control pilots on Medium/High-risk households with margin and opt-out guardrails to prove causal lift), causal uplift modelling, automated CRM journeys, perishables demand forecasting, and enterprise deployment of the locally built Power BI Desktop report (`powerbi/`) to **Power BI Service** and **SharePoint**.
 
 ---
 
@@ -225,7 +222,6 @@ Three dashboard views (`docs/images/`) are paired with a complete **Power BI Des
 - **RFM:** Recency, Frequency, Monetary value segmentation.
 - **Data Leakage:** Using future information (post-snapshot purchases) when building model features.
 - **ROC AUC:** Area under the Receiver Operating Characteristic curve (ranking accuracy).
-- **MDE:** Minimum Detectable Effect — smallest lift reliably detectable at 80% power.
 
 ### Appendix B: File Inventory
 - Notebook: `notebooks/grocery_analytics_final.ipynb`

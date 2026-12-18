@@ -24,6 +24,5 @@
 | `recommendation_rules` | 1 row per category pair | `item_a` (Text), `item_b` (Text) | `together` (Whole), `support` (Decimal), `confidence` (Decimal), `lift` (Decimal) |
 | `buy_again_results` | 1 row per method (2 rows) | `method` (Text) | `precision_at_5_pct` (Decimal) |
 | `discount_by_segment` | 1 row per RFM segment | `segment` (Text) | `discount_pct` (Decimal) |
-| `ab_test_plan` | 1 row per plan item (6 rows) | `item` (Text), `value` (Text) | *(Numeric items parsed via `VALUE()` in DAX)* |
 | `key_metrics` | 1 row per metric (15 rows) | `metric` (Text) | `value` (Decimal) |
 | `risk_summary` | 1 row per risk_level x segment x action | `risk_level` (Text), `segment` (Text), `action` (Text) | `households` (Whole) |

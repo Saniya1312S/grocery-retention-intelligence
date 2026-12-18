@@ -200,18 +200,7 @@ let
 in
     ChangedTypes
 
-// --- 15. ab_test_plan (value column mixes text and numbers, so it intentionally loads as Text.Type and is parsed with VALUE(SELECTEDVALUE(...)) in DAX) ---
-let
-    Source = Csv.Document(File.Contents(FolderPath & "\ab_test_plan.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
-    PromotedHeaders = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
-    ChangedTypes = Table.TransformColumnTypes(PromotedHeaders, {
-        {"item", Text.Type},
-        {"value", Text.Type}
-    })
-in
-    ChangedTypes
-
-// --- 16. key_metrics ---
+// --- 15. key_metrics ---
 let
     Source = Csv.Document(File.Contents(FolderPath & "\key_metrics.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
     PromotedHeaders = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
@@ -222,7 +211,7 @@ let
 in
     ChangedTypes
 
-// --- 17. risk_summary ---
+// --- 16. risk_summary ---
 let
     Source = Csv.Document(File.Contents(FolderPath & "\risk_summary.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
     PromotedHeaders = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),

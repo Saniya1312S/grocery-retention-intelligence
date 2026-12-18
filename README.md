@@ -16,7 +16,7 @@
 - **Problem:** A grocery retailer needs to know which active households may not buy in the next 30 days, what to suggest to them, and how to prove any outreach actually works.
 - **What I did:** Built an end-to-end Python + DuckDB SQL + scikit-learn pipeline on 2,500 frequent-shopper households (\$8.06M across 275,907 baskets), a Power BI Desktop build kit (`powerbi/`), fact-checked Gemini summaries, and a dry-run-verified Gmail report.
 - **Main result:** A leakage-free risk model beats a simple recency rule (**0.843 vs 0.763 ROC AUC**; **47.4% vs 42.8%** precision in the riskiest 10%), while simple popularity (**55.0%** hit rate@5) beats association rules (**52.5%**) for new-category discovery.
-- **What I would do next:** Run the designed 50/50 controlled A/B pilot (329 treatment vs 345 control Medium/High-risk households) to measure true causal lift before scaling offers.
+- **What I would do next:** Deploy the risk-ranked replenishment workflow and run a controlled experiment in production (see [docs/future_scope.md](docs/future_scope.md)).
 
 ---
 
@@ -55,12 +55,11 @@ The pipeline runs in six deterministic steps inside [notebooks/grocery_analytics
 - **Model vs rule:** Logistic Regression achieves 0.843 ROC AUC and 47.4% top-10% precision (3.7x lift over random), outperforming the recency rule (0.763 / 42.8%).
 - **Campaign reality check:** Targeted households already spent more before campaigns started (comparison only, not proof of cause).
 
-### Page 3: Product Recommendations & A/B Plan (`dashboard_3_product.png`)
-*Business question: What should we suggest to shoppers, and how do we prove impact?*
-![Page 3 Product Recommendations and A/B Plan](docs/images/dashboard_3_product.png)
+### Page 3: Product Recommendations & Discounts (`dashboard_3_product.png`)
+*Business question: What should we suggest to shoppers, and how do discounts vary by segment?*
+![Page 3 Product Recommendations](docs/images/dashboard_3_product.png)
 - **Recommendation benchmark:** Popularity (55.0% hit rate@5) beats association rules (52.5%) for new categories; "Buy Again" (79.5% precision@5) beats Most Popular 5 (75.8%) for replenishment.
 - **Discount depth:** Discounts range from 15.9% (Champions) to 17.4% (Low engagement).
-- **Controlled A/B plan:** 329 Treatment vs 345 Control households (32.6% actual historical Medium+High baseline no-purchase rate; 10.1 percentage-point smallest detectable difference).
 
 ---
 
@@ -83,9 +82,9 @@ All expected outcomes below are **hypotheses to test** (or labelled scenarios), 
 | Action | Who | How to Measure | Success Metric | Expected Outcome (Hypothesis / Scenario) |
 |---|---|---|---|---|
 | **Protect Champions with friction-free service** | Champions (774 households, 60.2% of sales) | Track 30-day repeat rate and basket value | Retention % and avg basket value | *Hypothesis to test:* Priority slots and low-friction replenishment protect core revenue without extra discounting |
-| **Run a 50/50 risk-ranked reminder pilot** | High (225) & Medium (449) risk households | 50/50 Treatment (329) vs Control (345), fixed seed | 30-day no-purchase rate (baseline **32.6%**) | *SCENARIO (assumption):* A 10.1+ percentage-point drop is detectable in one cohort; smaller effects (e.g., 4.0 pp) require roughly 6 times the sample (about (10.1/4.0)^2; repeated cohorts would reuse the same households). Model is close to calibrated on the test period (12.7% predicted vs 12.8% actual; 4,495 rows from 2 snapshots, rows not independent; Brier 0.0893) |
-| **Separate dormant win-back track** | Dormant households (255, inactive 60+ days) | Track 30-day reactivation rate vs holdout | % placing >= 1 order | *Hypothesis to test:* Tailored win-back offers recover lapsed shoppers without inflating active-segment discounts |
-| **Use Popularity + Buy Again now** | All active households | Online A/B click-through and conversion | Hit rate@5 (**55.0%**) & Precision@5 (**79.5%**) | *Hypothesis to test:* Replenishment reminders drive higher relevance than association rules (**52.5%**) |
+| **Prioritise High & Medium-risk households** | High (225) & Medium (449) risk households | Track 30-day repeat purchase rate | 30-day no-purchase rate | *Hypothesis to test:* Early replenishment reminders reduce short-term attrition (model close to calibrated: 12.7% predicted vs 12.8% actual, Brier 0.0893); see [docs/future_scope.md](docs/future_scope.md) for live testing |
+| **Separate dormant win-back track** | Dormant households (255, inactive 60+ days) | Track 30-day reactivation rate | % placing >= 1 order | *Hypothesis to test:* Tailored win-back offers recover lapsed shoppers without inflating active-segment discounts |
+| **Use Popularity + Buy Again now** | All active households | Track click-through and conversion | Hit rate@5 (**55.0%**) & Precision@5 (**79.5%**) | *Hypothesis to test:* Replenishment reminders drive higher relevance than association rules (**52.5%**) |
 | **Fix targeting before judging campaigns** | CRM / Growth team | Enforce random holdout groups on every campaign | Incremental net spend vs control | Eliminates selection bias observed across all 29 historical campaigns |
 | **Review discount depth by segment** | Category & Finance teams | Margin-weighted discount audit | Discount % (currently **15.9%–17.4%**) | *Hypothesis to test:* Capping deep discounts on Low-engagement shoppers improves contribution margin |
 
@@ -105,7 +104,7 @@ All expected outcomes below are **hypotheses to test** (or labelled scenarios), 
 | Tool | Role in Project | Job-Description Mapping |
 |---|---|---|
 | **DuckDB & SQL** | Unified `sales` view, window functions (`RANK`, `LAG`), cohorts, market-basket pairs | Analytical SQL & data modelling |
-| **Python (pandas, NumPy)** | Data profiling, cleaning log, feature engineering, A/B power calculation | Data wrangling & automation |
+| **Python (pandas, NumPy)** | Data profiling, cleaning log, feature engineering | Data wrangling & automation |
 | **scikit-learn** | Scaled Logistic Regression, time-split validation, ROC AUC & lift | Propensity / churn modelling |
 | **matplotlib** | Exploratory data analysis (EDA) distribution charts | Data exploration |
 | **Power BI (Build Kit)** | Power Query M scripts, DAX measures, theme & page specs (`powerbi/`) | Executive dashboarding |

@@ -30,9 +30,6 @@ Every headline number cited in `README.md`, `docs/PRD.md`, the 3 dashboard PNGs 
 | **Popularity vs Rules Hit@5** | 55.0% vs 52.5% | `recommendation_results.csv` → `hit_rate_at_5` | 55.0% vs 52.5% | 55.0% vs 52.5% | 55.0% vs 52.5% (P3) | 55.0 / 52.5 | Yes |
 | **Buy Again vs Popular P@5** | 79.5% vs 75.8% | `buy_again_results.csv` → `precision_at_5_pct` | 79.5% vs 75.8% | 79.5% vs 75.8% | 79.5% vs 75.8% (P3) | 79.5 / 75.8 | Yes |
 | **Discount % by Segment** | 15.9%–17.4% | `discount_by_segment.csv` → `discount_pct` | 15.9%–17.4% | 15.9%–17.4% | 15.9%–17.4% (P3) | 15.9 / 17.4 | Yes |
-| **AB Split (Treat / Ctrl)** | 329 / 345 | `ab_test_plan.csv` → `value` | 329 / 345 | 329 / 345 | 329 / 345 (P3) | 329 / 345 | Yes |
-| **AB Baseline Rate (Actual)** | 32.6% | `ab_test_plan.csv` → `value` (`Expected rate without action %`) | 32.6% | 32.6% | 32.6% (P3) | 32.6 | Yes |
-| **AB Smallest Detectable Diff** | 10.1 pp | `ab_test_plan.csv` → `value` | 10.1 pp | 10.1 pp | 10.1 pp (P3) | 10.1 | Yes |
 
 ## 2. Cleaning Log Figures (`data/output_aggregated/cleaning_log.csv`)
 - `coupon` exact duplicates removed: **5,164**
