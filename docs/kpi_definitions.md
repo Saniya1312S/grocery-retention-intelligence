@@ -3,10 +3,10 @@
 | KPI | Formula / SQL Definition | Scope & Notes |
 |---|---|---|
 | **Total Sales** | `SUM(sales_value)` | Net sales after retail and manufacturer discounts across cleaned `transaction_data`. |
-| **Baskets** | `COUNT(DISTINCT basket_id)` | Unique shopping trips across all stores. |
-| **Average Basket Value** | `SUM(sales_value) / COUNT(DISTINCT basket_id)` | Net spend per trip (\$29.21 overall). |
-| **Total Discount** | `-(retail_disc + coupon_disc + coupon_match_disc)` | Positive dollar amount of price reductions applied. |
-| **Discount Rate (%)** | `100 * SUM(discount) / (SUM(sales_value) + SUM(discount))` | Discounts as a share of pre-discount shelf value (15.1% overall). |
+| **Baskets** | `COUNT(DISTINCT basket_id)` | Unique shopping trips across all stores (**275,907**). |
+| **Average Basket Value** | `SUM(sales_value) / COUNT(DISTINCT basket_id)` | Net spend per trip (\$29.20 overall). |
+| **Total Discount** | `-(retail_disc + coupon_disc + coupon_match_disc)` | Positive dollar amount of price reductions applied (\$1,448,522.19). |
+| **Discount Rate (%)** | `100 * SUM(discount) / (SUM(sales_value) + SUM(discount))` | Discounts as a share of pre-discount shelf value (**15.2%** overall). |
 | **30-Day Period** | `(day - 1) // 30 + 1` | Groups dataset days into 30-day windows. Periods 1-4 reflect gradual onboarding; period 24 is partial. |
 | **Cohort Retention (%)** | `100.0 * active_households_in_period / cohort_size` | Cohort = first 30-day period a household appears. |
 | **30-Day No-Purchase Risk** | `1` if `0` purchases in `(snapshot_day, snapshot_day + 30]`, else `0` | Evaluated only for households active in the prior 60 days (`days_since_last <= 60`). |

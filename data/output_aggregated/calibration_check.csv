@@ -1,5 +1,5 @@
 risk_band,rows,mean_predicted_pct,actual_no_purchase_pct,brier_score
 Low,3147,4.5,4.3,0.0893
-Medium,898,24.8,25.8,0.0893
+Medium,898,24.8,25.7,0.0893
 High,450,45.4,46.4,0.0893
 Overall,4495,12.7,12.8,0.0893

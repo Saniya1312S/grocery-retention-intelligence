@@ -5,7 +5,7 @@
     "column": "total_sales"
   },
   "baskets": {
-    "value": 275892,
+    "value": 275907,
     "csv": "kpi_overall.csv",
     "column": "baskets"
   },
@@ -15,17 +15,17 @@
     "column": "households"
   },
   "avg_basket_value": {
-    "value": 29.21,
+    "value": 29.2,
     "csv": "kpi_overall.csv",
     "column": "avg_basket_value"
   },
   "total_discount": {
-    "value": 1438191.84,
+    "value": 1448522.19,
     "csv": "kpi_overall.csv",
     "column": "total_discount"
   },
   "discount_rate_pct": {
-    "value": 15.1,
+    "value": 15.2,
     "csv": "key_metrics.csv",
     "column": "value"
   },
@@ -115,7 +115,7 @@
     "column": "value"
   },
   "ab_baseline_rate_pct": {
-    "value": 32.7,
+    "value": 32.6,
     "csv": "ab_test_plan.csv",
     "column": "value"
   },

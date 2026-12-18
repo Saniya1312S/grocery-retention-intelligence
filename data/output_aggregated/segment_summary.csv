@@ -1,6 +1,6 @@
 segment,households,avg_recency_days,avg_baskets,total_sales,household_pct,sales_pct
-Champions,775,1.8,209.5,4851919.7,31.0,60.2
-Frequent,203,11.0,120.2,323955.5,8.1,4.0
+Champions,774,1.8,209.6,4849627.2,31.0,60.2
+Frequent,204,11.0,120.0,325246.2,8.2,4.0
 "High value, slipping",396,25.2,119.4,1680362.3,15.8,20.9
 Low engagement,770,64.4,32.8,646552.6,30.8,8.0
-"Recent, low frequency",356,2.3,46.7,554673.0,14.2,6.9
+"Recent, low frequency",356,2.3,46.7,555674.9,14.2,6.9

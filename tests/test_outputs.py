@@ -38,7 +38,14 @@ def test_sql_total_matches_pandas_total_on_sample():
     tx = pd.read_csv(SAMPLE_DIR / "transaction_data.csv")
     tx.columns = tx.columns.str.strip().str.lower()
     tx = tx.drop_duplicates()
-    tx = tx[~((tx["quantity"] == 0) & (tx["sales_value"] == 0))]
+    zero_all = (
+        (tx["quantity"] == 0)
+        & (tx["sales_value"] == 0)
+        & (tx["retail_disc"] == 0)
+        & (tx["coupon_disc"] == 0)
+        & (tx["coupon_match_disc"] == 0)
+    )
+    tx = tx[~zero_all]
     pandas_total = float(tx["sales_value"].sum())
 
     con = duckdb.connect()

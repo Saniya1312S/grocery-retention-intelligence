@@ -1,11 +1,11 @@
 # Interview Guide
 
 ## 1. 30-Second Pitch
-"I built an end-to-end grocery retention analytics pipeline using Python, DuckDB SQL, and scikit-learn on 2,500 frequent-shopper households (\$8.06M across 275.9K baskets). I segmented customers with RFM—finding that Champions are 31.0% of households but drive 60.2% of sales—and built a leakage-free 30-day no-purchase risk model (0.843 ROC AUC, 3.7x lift over random). I also benchmarked product recommendations, designed a 50/50 A/B test plan, and automated 3-page corporate BI-style PNG/PDF reports, Gemini summaries, and a dry-run Gmail report with GitHub Actions CI."
+"I built an end-to-end grocery retention analytics pipeline using Python, DuckDB SQL, and scikit-learn on 2,500 frequent-shopper households (\$8.06M across 275.9K baskets). I segmented customers with RFM—finding that Champions are 31.0% of households but drive 60.2% of sales—and built a leakage-free 30-day no-purchase risk model (0.843 ROC AUC, 3.7x lift over random). I also benchmarked product recommendations, designed a 50/50 A/B test plan, and generated 3-page corporate-style PNG/PDF reports, Gemini summaries, and a dry-run Gmail report with GitHub Actions CI."
 
 ## 2. 2-Minute Walkthrough
 1. **Business Problem:** A grocery team wants to know who is likely to stop buying in the next 30 days, what to suggest to them, and how to prove outreach works.
-2. **Data & Cleaning:** Using dunnhumby *The Complete Journey*, I audited and cleaned all 7 tables in Python, logging every change (5,164 duplicate coupon rows removed, 14,399 zero-value rows dropped, 23,136 high-quantity rows and 28,052 fuel/misc rows flagged).
+2. **Data & Cleaning:** Using dunnhumby *The Complete Journey*, I audited and cleaned all 7 tables in Python, logging every change (5,164 duplicate coupon rows removed, 9,419 all-zero rows dropped, 4,980 zero-sales discount rows, 23,136 high-quantity rows, and 28,052 fuel/misc rows flagged).
 3. **SQL & Segmentation:** In DuckDB, I built a unified `sales` view, period/category KPIs, 30-day cohort retention tables, and deterministic RFM segments (`ORDER BY household_key`).
 4. **Risk Modelling (No Leakage):** Using 180-day rolling snapshots for active households (`<= 60` days recency) and a strict time-based train/test split, Logistic Regression achieved **0.843 ROC AUC** and **47.4% top-10% precision** vs **0.763** and **42.8%** for a simple recency rule.
 5. **What Didn't Work:** Association rules (`52.5%` hit rate@5) lost to simple popularity (`55.0%`) for new-category discovery, and historical campaigns showed strong targeting bias (targeted households already spent ~\$10.38/day before campaigns vs ~\$4.40/day for non-targeted), proving we cannot claim causal lift without an A/B test.

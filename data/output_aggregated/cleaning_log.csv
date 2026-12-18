@@ -8,6 +8,7 @@ coupon,exact duplicate rows removed,5164
 coupon_redempt,exact duplicate rows removed,0
 product,empty department set to UNKNOWN,15
 product,empty commodity_desc set to UNKNOWN,15
-transaction_data,lines with zero quantity and zero sales removed,14399
+transaction_data,"lines with zero quantity, zero sales, and zero discounts removed",9419
+transaction_data,"zero quantity and zero sales lines with discounts (kept, flagged)",4980
 transaction_data,"lines with quantity above 100 (kept, flagged)",23136
 transaction_data,"fuel or miscellaneous lines (kept, flagged)",28052

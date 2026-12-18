@@ -12,8 +12,8 @@ This specification documents the 3-page corporate BI-style report generated as 1
 |---|---|---|
 | KPI Card 1: Total Sales | `kpi_overall.csv` | `total_sales` (`$8.06M`) |
 | KPI Card 2: Total Baskets | `kpi_overall.csv` | `baskets` (`275.9K`) |
-| KPI Card 3: Avg Basket Value | `kpi_overall.csv` | `avg_basket_value` (`$29.21`) |
-| KPI Card 4: Discount Rate | `key_metrics.csv`, `kpi_overall.csv` | `15.1%`, `total_discount` (`$1.44M`) |
+| KPI Card 3: Avg Basket Value | `kpi_overall.csv` | `avg_basket_value` (`$29.20`) |
+| KPI Card 4: Discount Rate | `key_metrics.csv`, `kpi_overall.csv` | `15.2%`, `total_discount` (`$1.45M`) |
 | Line/Area Chart: Sales by 30-Day Period | `kpi_period.csv` | `period >= 5` vs `sales` (`$K`) |
 | Horizontal Bar: Sales Share by Segment | `segment_summary.csv` | `segment` vs `sales_pct` (`%`) |
 | Horizontal Bar: Top 10 Grocery Categories | `kpi_category.csv` | Filter out `KIOSK-GAS`, `MISC SALES TRAN`; `commodity_desc` vs `sales` (`$K`) |
@@ -35,5 +35,5 @@ This specification documents the 3-page corporate BI-style report generated as 1
 | Bar Chart: Recommendation Evaluation | `recommendation_results.csv`, `buy_again_results.csv` | `hit_rate_at_5` (`%`) & `precision_at_5_pct` (`%`) |
 | Table: Top Bought-Together Pairs | `recommendation_rules.csv` | Top 7 rows: `item_a`, `item_b`, `confidence` (`%`), `lift` (`x`) |
 | Horizontal Bar: Discount Rate by Segment | `discount_by_segment.csv` | `segment` vs `discount_pct` (`%`) |
-| Card: Controlled A/B Test Plan | `ab_test_plan.csv` | Target, split (`329` vs `345`), baseline (`32.7%`), MDE (`10.1 pp`) |
+| Card: Controlled A/B Test Plan | `ab_test_plan.csv` | Target, split (`329` vs `345`), baseline (`32.6%`), MDE (`10.1 pp`) |
 | Card: Product Recommendations | `buy_again_results.csv`, `recommendation_results.csv` | 3-point product action summary |

@@ -15,7 +15,7 @@
 | **Status** | Portfolio & Pre-Pilot Specification (A/B test planned; email dry-run tested) |
 
 ### Executive Summary
-Grocery retailers face silent customer attrition: unlike subscription businesses, shoppers do not cancel—they simply reduce trip frequency or stop visiting. Waiting 60+ days to react means the shopping habit is already broken. **Grocery Retention Intelligence** addresses three business questions on 2,500 frequent-shopper households (\$8,057,463.08 net sales across 275,892 baskets):
+Grocery retailers face silent customer attrition: unlike subscription businesses, shoppers do not cancel—they simply reduce trip frequency or stop visiting. Waiting 60+ days to react means the shopping habit is already broken. **Grocery Retention Intelligence** addresses three business questions on 2,500 frequent-shopper households (\$8,057,463.08 net sales across 275,907 baskets):
 1. **Who is at risk of not buying in the next 30 days?** A leakage-free Logistic Regression model achieves **0.843 ROC AUC** and **47.4% precision in the top 10%** (**3.7x lift** over random contact), outperforming a simple recency rule (0.763 ROC AUC, 42.8% precision).
 2. **What should we suggest to them?** Benchmarking on the final 90 days shows **Buy Again** (a household's own top 5 categories) achieves **79.5% precision@5** vs **75.8%** for Most Popular 5, while simple **Popularity** (**55.0%** hit rate@5) beats **Association Rules** (**52.5%**) for new-category discovery.
 3. **How do we prove outreach works?** Historical campaign analysis reveals strong targeting bias across all 29 campaigns (targeted households already spent more before campaigns began), so no causal claim is made. Instead, a **50/50 controlled A/B test plan** (329 Treatment vs 345 Control households, 10.1 percentage-point smallest detectable difference) is specified.
@@ -23,7 +23,7 @@ Grocery retailers face silent customer attrition: unlike subscription businesses
 ---
 
 ## 2. Business Context: Premium Grocery & Omnichannel Retention
-In premium grocery and quick-commerce, customer acquisition costs are high while basket margins are tight. Revenue is heavily concentrated: **Champions** (31.0% of households, 775 households) generate **60.2% of net sales** (\$4,851,919.70), and the top 20% of households generate **53.0% of sales**. Retaining high-value and slipping households (**High value, slipping**: 15.8% of households, 20.9% of sales) protects the core revenue base far more efficiently than broad, untargeted discounting (currently **15.1%** of pre-discount sales, or \$1,438,191.84).
+In premium grocery and quick-commerce, customer acquisition costs are high while basket margins are tight. Revenue is heavily concentrated: **Champions** (31.0% of households, 774 households) generate **60.2% of net sales** (\$4,849,627.20), and the top 20% of households generate **53.0% of sales**. Retaining high-value and slipping households (**High value, slipping**: 15.8% of households, 20.9% of sales) protects the core revenue base far more efficiently than broad, untargeted discounting (currently **15.2%** of pre-discount sales, or \$1,448,522.19).
 
 ---
 
@@ -44,9 +44,9 @@ In premium grocery and quick-commerce, customer acquisition costs are high while
 | KPI | Formula | Scope & Deterministic Value |
 |---|---|---|
 | **Total Sales** | `SUM(sales_value)` | Net sales after discounts: **\$8,057,463.08** |
-| **Total Baskets** | `COUNT(DISTINCT basket_id)` | Unique shopping trips: **275,892** |
-| **Average Basket Value** | `SUM(sales_value) / COUNT(DISTINCT basket_id)` | Net spend per basket: **\$29.21** |
-| **Discount Rate (%)** | `100 * SUM(discount) / (SUM(sales_value) + SUM(discount))` | Pre-discount share: **15.1%** (\$1,438,191.84 total discount) |
+| **Total Baskets** | `COUNT(DISTINCT basket_id)` | Unique shopping trips: **275,907** |
+| **Average Basket Value** | `SUM(sales_value) / COUNT(DISTINCT basket_id)` | Net spend per basket: **\$29.20** |
+| **Discount Rate (%)** | `100 * SUM(discount) / (SUM(sales_value) + SUM(discount))` | Pre-discount share: **15.2%** (\$1,448,522.19 total discount) |
 | **30-Day No-Purchase Risk** | `1` if 0 purchases in `(snapshot_day, snapshot_day + 30]`, else `0` | Active households (`<= 60` days recency); **12.8%** test positive rate |
 | **ROC AUC** | Area under ROC curve | Ranking quality (`0.5` random, `1.0` perfect): **0.843** vs **0.763** |
 | **Top-10% Precision** | Positives in top 10% / count in top 10% | **47.4%** (model) vs **42.8%** (rule); **3.7x** lift over random |
@@ -112,7 +112,7 @@ Seven CSV tables are ingested: `transaction_data` (line-item POS sales), `produc
 | `coupon` | Exact duplicate rows removed | **5,164** | Prevents double-counting eligible coupons |
 | `product` | Empty `department` set to `UNKNOWN` | **15** | Eliminates null-group errors in SQL |
 | `product` | Empty `commodity_desc` set to `UNKNOWN` | **15** | Standardises missing category labels |
-| `transaction_data` | Zero quantity AND zero sales removed | **14,399** | Removes void/non-monetary placeholder lines |
+| `transaction_data` | All-zero rows (qty, sales, 3 discounts = 0) removed | **9,419** | Removes void/non-monetary placeholder lines |
 | `transaction_data` | `quantity > 100` (kept, flagged) | **23,136** | Preserves sales totals while avoiding quantity-based claims |
 | `transaction_data` | Fuel or misc lines (kept, flagged) | **28,052** | Excluded from grocery category rankings and recommendations |
 
@@ -145,11 +145,11 @@ DuckDB executes all analytical queries against a unified `sales` view (`sql/01_s
 
 | Segment | Households | Household % | Avg Recency (Days) | Avg Baskets | Total Sales | Sales % | Discount % |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| **Champions** | 775 | 31.0% | 1.8 | 209.5 | \$4,851,919.70 | 60.2% | 15.8% |
+| **Champions** | 774 | 31.0% | 1.8 | 209.6 | \$4,849,627.20 | 60.2% | 15.8% |
 | **High value, slipping** | 396 | 15.8% | 25.2 | 119.4 | \$1,680,362.30 | 20.9% | 16.2% |
 | **Low engagement** | 770 | 30.8% | 64.4 | 32.8 | \$646,552.60 | 8.0% | 17.3% |
-| **Recent, low frequency** | 356 | 14.2% | 2.3 | 46.7 | \$554,673.00 | 6.9% | 16.1% |
-| **Frequent** | 203 | 8.1% | 11.0 | 120.2 | \$323,955.50 | 4.0% | 17.1% |
+| **Recent, low frequency** | 356 | 14.2% | 2.3 | 46.7 | \$555,674.90 | 6.9% | 16.1% |
+| **Frequent** | 204 | 8.2% | 11.0 | 120.0 | \$325,246.20 | 4.0% | 17.1% |
 
 ### Risk Model vs Recency Rule (`churn_model_results.csv`)
 
@@ -181,7 +181,7 @@ Three 1920x1080 corporate BI-style dashboards (`dashboards.pdf` and `docs/images
 | Priority | Action | Target Group | Success Metric | Hypothesis / Scenario (Not a Proven Result) |
 |---|---|---|---|---|
 | **P1** | Protect Champions with priority service | 775 Champions | 30-day repeat rate & basket value | *Hypothesis:* Frictionless fulfilment retains 60.2% of sales without deeper discounts |
-| **P1** | Launch 50/50 risk-ranked reminder pilot | 674 Medium/High-risk active | 30-day no-purchase rate (32.7% baseline) | *SCENARIO (assumption):* 10.1 pp MDE detectable in 1 cohort; 4.0 pp requires ~1,880/group |
+| **P1** | Launch 50/50 risk-ranked reminder pilot | 674 Medium/High-risk active | 30-day no-purchase rate (32.6% baseline) | *SCENARIO (assumption):* 10.1 pp MDE detectable in 1 cohort; 4.0 pp requires roughly 6 times the sample (about (10.1/4.0)^2; repeated cohorts would reuse the same households) |
 | **P2** | Separate dormant win-back track | 255 Dormant (60+ days) | % returning within 30 days | *Hypothesis:* Dedicated win-back avoids subsidising active shoppers |
 | **P2** | Deploy Popularity + Buy Again | All active shoppers | Hit rate@5 (55.0%) & Precision@5 (79.5%) | *Hypothesis:* Simpler rules deliver higher relevance than association rules (52.5%) |
 | **P3** | Audit segment discount depth | Low engagement (17.3%) & Frequent (17.1%) | Margin-adjusted discount % | *Hypothesis:* Capping non-targeted discounts improves net contribution |
@@ -190,9 +190,9 @@ Three 1920x1080 corporate BI-style dashboards (`dashboards.pdf` and `docs/images
 
 ## 12. A/B Test Design (Plan Only — Not Yet Executed)
 - **Groups:** 50/50 random split (fixed seed `42`) of Medium-risk (449) and High-risk (225) active households -> **329 Treatment** vs **345 Control** (`ab_test_plan.csv`).
-- **Primary Metric:** 30-day no-purchase rate (actual historical Medium+High baseline: **32.7%** from `calibration_check.csv` / `ab_test_plan.csv`; lower is better).
+- **Primary Metric:** 30-day no-purchase rate (actual historical Medium+High baseline: **32.6%** from `calibration_check.csv` / `ab_test_plan.csv`; lower is better).
 - **Minimum Detectable Effect (MDE):** **10.1 percentage points** (`2.8 * sqrt(p * (1 - p) * (1/n1 + 1/n2))`, where the `2.8` factor approximates 5% two-sided significance and 80% statistical power).
-- **Calibration Check:** Overall mean predicted risk (**12.7%**) closely matches the actual 30-day no-purchase rate (**12.8%**), with a Brier score of **0.0893** (Low: 4.5% vs 4.3%; Medium: 24.8% vs 25.8%; High: 45.4% vs 46.4%).
+- **Calibration Check:** The model is close to calibrated on the test period (12.7% predicted vs 12.8% actual; 4,495 rows from 2 snapshots, rows not independent), with a Brier score of **0.0893** (Low: 4.5% vs 4.3%; Medium: 24.8% vs 25.7%; High: 45.4% vs 46.4%).
 - **Guardrails & Operational Discipline:** No early peeking before day 30; isolate test households from overlapping promotions; monitor discount cost and opt-out rates.
 
 ---

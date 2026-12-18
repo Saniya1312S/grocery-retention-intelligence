@@ -3,7 +3,7 @@
 ## 1. Data Cleaning & Quality Controls
 - **Exact duplicates:** Dropped across all 7 tables (5,164 duplicate rows removed from `coupon`).
 - **Text standardisation:** Trimmed leading/trailing whitespace on all text columns; empty `department` or `commodity_desc` mapped to `UNKNOWN` (15 product rows).
-- **Zero-value lines:** Dropped 14,399 transaction rows where `quantity == 0` AND `sales_value == 0`.
+- **All-zero lines:** Dropped 9,419 transaction rows where `quantity == 0` AND `sales_value == 0` AND `retail_disc == 0` AND `coupon_disc == 0` AND `coupon_match_disc == 0`; kept and flagged 4,980 zero-sales rows carrying discounts.
 - **Flagged edge cases (kept):** Flagged 23,136 rows with `quantity > 100` (so no conclusion relies on quantity) and 28,052 fuel/miscellaneous rows (`KIOSK-GAS`, `MISC SALES TRAN`), which are excluded from grocery category rankings and recommendations.
 
 ## 2. RFM Segmentation (Deterministic)
