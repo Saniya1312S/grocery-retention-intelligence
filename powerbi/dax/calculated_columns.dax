@@ -1,0 +1,9 @@
+// ============================================================================
+// Calculated Columns (Optional) — Grocery Retention Intelligence
+// ============================================================================
+// Only one optional calculated column is needed to simplify the Page 1 Sales Trend filter.
+// In Power BI Desktop: Data view -> select kpi_period -> New column.
+
+// Flags complete 30-day periods from Period 5 onward (excludes periods 1-4 onboarding and partial period 24)
+Include in Sales Trend =
+IF(kpi_period[period] >= 5 && kpi_period[days_in_period] = 30, "Yes", "No")

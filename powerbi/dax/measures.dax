@@ -1,0 +1,267 @@
+// ============================================================================
+// DAX Measures for Grocery Retention Intelligence (_Measures table)
+// ============================================================================
+// NOTE: DAX written and logic-checked against pandas recomputations;
+//       not executed in Power BI Desktop.
+// ============================================================================
+
+// ----------------------------------------------------------------------------
+// Display Folder: 0 Helpers
+// ----------------------------------------------------------------------------
+
+// Reusable lookup example: replace "<exact metric text>" with a row in key_metrics[metric]
+// Format: General
+Top 20% Sales Share =
+CALCULATE(MAX(key_metrics[value]), key_metrics[metric] = "% of sales from top 20% of households") / 100
+
+// ----------------------------------------------------------------------------
+// Display Folder: 1 Sales
+// ----------------------------------------------------------------------------
+
+// Total net sales across all cleaned transactions (Page 1 KPI Card 1)
+// Format: $#,##0.00
+Total Sales =
+SUM(kpi_overall[total_sales])
+
+// Total cleaned shopping baskets (Page 1 KPI Card 2)
+// Format: #,##0
+Baskets =
+SUM(kpi_overall[baskets])
+
+// Total frequent-shopper households in the panel (Page 1 KPI Card 1 subtitle)
+// Format: #,##0
+Households =
+SUM(kpi_overall[households])
+
+// Average net sales per basket (Page 1 KPI Card 3)
+// Format: $#,##0.00
+Avg Basket Value =
+DIVIDE([Total Sales], [Baskets])
+
+// Total retail, coupon, and coupon-match discounts (Page 1 KPI Card 4 subtitle)
+// Format: $#,##0.00
+Total Discount =
+SUM(kpi_overall[total_discount])
+
+// Overall discount as a percentage of pre-discount sales (Page 1 KPI Card 4)
+// Format: 0.0%
+Discount Rate =
+DIVIDE([Total Discount], [Total Sales] + [Total Discount])
+
+// Period sales restricted to complete 30-day periods from Period 5 onward (Page 1 Sales Trend)
+// Format: $#,##0
+Sales (complete periods) =
+CALCULATE(
+    SUM(kpi_period[sales]),
+    kpi_period[period] >= 5,
+    kpi_period[days_in_period] = 30
+)
+
+// Average daily sales per period for trend comparison across unequal periods (Page 1 optional)
+// Format: $#,##0.00
+Avg Daily Sales =
+DIVIDE(SUM(kpi_period[sales]), SUM(kpi_period[days_in_period]))
+
+// Segment share of total sales using ALL to ignore row filter (Page 1 Segment Bar)
+// Format: 0.0%
+Segment Sales % =
+DIVIDE(
+    SUM(segment_summary[total_sales]),
+    CALCULATE(SUM(segment_summary[total_sales]), ALL(segment_summary))
+)
+
+// Segment share of total households using ALL (Page 2 Segment Comparison)
+// Format: 0.0%
+Segment Household % =
+DIVIDE(
+    SUM(segment_summary[households]),
+    CALCULATE(SUM(segment_summary[households]), ALL(segment_summary))
+)
+
+// Champions share of total sales (Page 1 Takeaway Text)
+// Format: 0.0%
+Champions Sales % =
+CALCULATE([Segment Sales %], segment_summary[segment] = "Champions")
+
+// Champions share of total households (Page 1 Takeaway Text)
+// Format: 0.0%
+Champions Households % =
+CALCULATE([Segment Household %], segment_summary[segment] = "Champions")
+
+// Grocery category sales excluding fuel and miscellaneous (Page 1 Top 10 Categories)
+// Format: $#,##0
+Category Sales =
+CALCULATE(
+    SUM(kpi_category[sales]),
+    NOT(kpi_category[department] IN {"KIOSK-GAS", "MISC SALES TRAN"})
+)
+
+// Dynamic executive takeaway text for Page 1 (Page 1 Takeaways Card)
+// Format: Text
+Top Category Takeaway Text =
+VAR ChampHH = FORMAT([Champions Households %], "0.0%")
+VAR ChampSales = FORMAT([Champions Sales %], "0.0%")
+VAR Top20 = FORMAT([Top 20% Sales Share], "0.0%")
+VAR DiscPct = FORMAT([Discount Rate], "0.0%")
+VAR DiscAmt = FORMAT([Total Discount] / 1000000, "$0.00M")
+RETURN
+"1. Revenue concentration is high: Champions (" & ChampHH & " of households) bring " & ChampSales & " of sales; top 20% bring " & Top20 & "." & UNICHAR(10) &
+"2. Core grocery staples lead demand (Soft Drinks, Beef, Fluid Milk Products)." & UNICHAR(10) &
+"3. Discounts total " & DiscPct & " (" & DiscAmt & "), warranting segment-level margin review."
+
+// ----------------------------------------------------------------------------
+// Display Folder: 2 Customers and Marketing
+// ----------------------------------------------------------------------------
+
+// Active households in the top 10% risk band (Page 2 KPI Card 1)
+// Format: #,##0
+High Risk Households =
+CALCULATE(SUM(risk_summary[households]), risk_summary[risk_level] = "High")
+
+// Active households in the 70th-90th percentile risk band (Page 2 KPI Card 2)
+// Format: #,##0
+Medium Risk Households =
+CALCULATE(SUM(risk_summary[households]), risk_summary[risk_level] = "Medium")
+
+// Households with no purchase in 60+ days (Page 2 KPI Card 3)
+// Format: #,##0
+Dormant Households =
+CALCULATE(MAX(key_metrics[value]), key_metrics[metric] = "Dormant households (no purchase in 60+ days)")
+
+// Overall coupon redemption rate across targeted household-campaign pairs (Page 2 KPI Card 4)
+// Format: 0.0%
+Coupon Redemption Rate =
+DIVIDE(SUM(coupon_redemption[redeeming_households]), SUM(coupon_redemption[targeted_households]))
+
+// Number of campaigns in the coupon redemption table (Page 2 KPI Card 4 subtitle = 30)
+// Format: #,##0
+Campaigns Counted =
+DISTINCTCOUNT(coupon_redemption[campaign])
+
+// Logistic regression ROC AUC (Page 2 Model vs Rule Chart)
+// Format: 0.000
+Model ROC AUC =
+CALCULATE(MAX(churn_model_results[roc_auc]), churn_model_results[method] = "Logistic regression")
+
+// Recency baseline rule ROC AUC (Page 2 Model vs Rule Chart)
+// Format: 0.000
+Rule ROC AUC =
+CALCULATE(MAX(churn_model_results[roc_auc]), churn_model_results[method] = "Baseline rule (days since last)")
+
+// Logistic regression precision in the riskiest 10% (Page 2 Model vs Rule Chart)
+// Format: 0.0%
+Model Top 10 Precision =
+CALCULATE(MAX(churn_model_results[precision_top_10pct]), churn_model_results[method] = "Logistic regression")
+
+// Recency rule precision in the riskiest 10% (Page 2 Model vs Rule Chart)
+// Format: 0.0%
+Rule Top 10 Precision =
+CALCULATE(MAX(churn_model_results[precision_top_10pct]), churn_model_results[method] = "Baseline rule (days since last)")
+
+// Logistic regression lift over random contact (Page 2 Model Chart Title)
+// Format: 0.0"x"
+Model Lift =
+CALCULATE(MAX(churn_model_results[lift_vs_random]), churn_model_results[method] = "Logistic regression")
+
+// Cohort retention percentage for cohort matrix (Page 2 Cohort Matrix)
+// Format: 0.0
+Retention % =
+AVERAGE(cohort_retention[retention_pct])
+
+// Average daily spend 56 days before campaigns (Page 2 Campaign Chart)
+// Format: $#,##0.00
+Avg Daily Spend Before =
+AVERAGE(campaign_results[avg_daily_spend_before])
+
+// Average daily spend during campaigns (Page 2 Campaign Chart)
+// Format: $#,##0.00
+Avg Daily Spend During =
+AVERAGE(campaign_results[avg_daily_spend_during])
+
+// Count of campaigns where targeted spend changed more than non-targeted (Page 2 Campaign Footnote)
+// Format: #,##0
+Campaigns Where Targeted Changed More =
+CALCULATE(
+    MAX(key_metrics[value]),
+    key_metrics[metric] = "Campaigns where targeted spend changed more than non-targeted"
+)
+
+// Model Brier score on historical test snapshots (Page 2 / Calibration reference)
+// Format: 0.0000
+Brier Score =
+MAX(calibration_check[brier_score])
+
+// Overall predicted no-purchase rate on historical test snapshots (Calibration reference)
+// Format: 0.0
+Calibration Predicted % =
+CALCULATE(MAX(calibration_check[mean_predicted_pct]), calibration_check[risk_band] = "Overall")
+
+// Overall actual no-purchase rate on historical test snapshots (Calibration reference)
+// Format: 0.0
+Calibration Actual % =
+CALCULATE(MAX(calibration_check[actual_no_purchase_pct]), calibration_check[risk_band] = "Overall")
+
+// ----------------------------------------------------------------------------
+// Display Folder: 3 Product
+// ----------------------------------------------------------------------------
+
+// Popularity baseline new-category hit rate@5 (Page 3 Recommendation Chart)
+// Format: 0.0%
+Popularity Hit Rate =
+CALCULATE(MAX(recommendation_results[hit_rate_at_5]), recommendation_results[method] = "Popularity baseline")
+
+// Association rules new-category hit rate@5 (Page 3 Recommendation Chart)
+// Format: 0.0%
+Rules Hit Rate =
+CALCULATE(MAX(recommendation_results[hit_rate_at_5]), recommendation_results[method] = "Association rules")
+
+// Most Popular 5 replenishment precision@5 (Page 3 Recommendation Chart)
+// Format: 0.0%
+Most Popular Precision@5 =
+CALCULATE(MAX(buy_again_results[precision_at_5_pct]), buy_again_results[method] = "Most popular 5") / 100
+
+// Buy Again (own top 5) replenishment precision@5 (Page 3 Recommendation Chart)
+// Format: 0.0%
+Buy Again Precision@5 =
+CALCULATE(MAX(buy_again_results[precision_at_5_pct]), buy_again_results[method] = "Buy again (own top 5)") / 100
+
+// Minimum discount % across customer segments (Page 3 Discount Chart Title)
+// Format: 0.0
+Discount Min % =
+MIN(discount_by_segment[discount_pct])
+
+// Maximum discount % across customer segments (Page 3 Discount Chart Title)
+// Format: 0.0
+Discount Max % =
+MAX(discount_by_segment[discount_pct])
+
+// Treatment group size in planned 50/50 A/B test (Page 3 A/B Plan Card)
+// Format: #,##0
+AB Treatment =
+VALUE(CALCULATE(SELECTEDVALUE(ab_test_plan[value]), ab_test_plan[item] = "Treatment households"))
+
+// Control group size in planned 50/50 A/B test (Page 3 A/B Plan Card)
+// Format: #,##0
+AB Control =
+VALUE(CALCULATE(SELECTEDVALUE(ab_test_plan[value]), ab_test_plan[item] = "Control households"))
+
+// Actual historical Medium+High no-purchase baseline rate (Page 3 A/B Plan Card)
+// Format: 0.0%
+AB Baseline Rate =
+VALUE(CALCULATE(SELECTEDVALUE(ab_test_plan[value]), ab_test_plan[item] = "Expected rate without action %")) / 100
+
+// Smallest detectable difference in percentage points at 80% power, alpha=0.05 (Page 3 A/B Plan Card)
+// Format: 0.0
+AB Smallest Detectable Difference =
+VALUE(CALCULATE(SELECTEDVALUE(ab_test_plan[value]), ab_test_plan[item] = "Smallest detectable difference (percentage points)"))
+
+// Dynamic product recommendation summary text (Page 3 Recommendations Box)
+// Format: Text
+Product Recommendation Text =
+VAR BuyP5 = FORMAT([Buy Again Precision@5], "0.0%")
+VAR PopHR = FORMAT([Popularity Hit Rate], "0.0%")
+VAR RulHR = FORMAT([Rules Hit Rate], "0.0%")
+RETURN
+"1. Use 'Buy Again' (" & BuyP5 & ") for core replenishment reminders." & UNICHAR(10) &
+"2. Use Popularity (" & PopHR & ") over Rules (" & RulHR & ") for new-category discovery." & UNICHAR(10) &
+"3. Test capped offers only inside the A/B pilot; protect margins."

@@ -1,0 +1,38 @@
+page,visual,measure,expected_value,source_file,source_column
+Page 1: Sales,P1-K1,Total Sales,8057463.08,kpi_overall.csv,total_sales
+Page 1: Sales,P1-K2,Baskets,275907.0,kpi_overall.csv,baskets
+Page 1: Sales,P1-K1,Households,2500.0,kpi_overall.csv,households
+Page 1: Sales,P1-K3,Avg Basket Value,29.2,kpi_overall.csv,total_sales / baskets
+Page 1: Sales,P1-K4,Total Discount,1448522.19,kpi_overall.csv,total_discount
+Page 1: Sales,P1-K4,Discount Rate,15.2,kpi_overall.csv,total_discount / (total_sales + total_discount)
+Page 1: Sales,P1-C1,Sales (complete periods),7076134.17,kpi_period.csv,sales (period>=5 & days_in_period=30)
+Page 1: Sales,P1-C2,Champions Sales %,60.2,segment_summary.csv,sales_pct
+Page 1: Sales,P1-C2,Champions Households %,31.0,segment_summary.csv,household_pct
+Page 1: Sales,P1-T1,Top 20% Sales Share,53.0,key_metrics.csv,value
+Page 1: Sales,P1-C3,Category Sales (all grocery),7393280.76,kpi_category.csv,"sales (excl KIOSK-GAS, MISC SALES TRAN)"
+Page 2: Customers & Marketing,P2-K1,High Risk Households,225.0,risk_summary.csv,households
+Page 2: Customers & Marketing,P2-K2,Medium Risk Households,449.0,risk_summary.csv,households
+Page 2: Customers & Marketing,P2-K3,Dormant Households,255.0,key_metrics.csv,value
+Page 2: Customers & Marketing,P2-K4,Coupon Redemption Rate,12.3,coupon_redemption.csv,redeeming_households / targeted_households
+Page 2: Customers & Marketing,P2-K4,Campaigns Counted,30.0,coupon_redemption.csv,campaign
+Page 2: Customers & Marketing,P2-C2,Model ROC AUC,0.843,churn_model_results.csv,roc_auc
+Page 2: Customers & Marketing,P2-C2,Rule ROC AUC,0.763,churn_model_results.csv,roc_auc
+Page 2: Customers & Marketing,P2-C2,Model Top 10 Precision,47.4,churn_model_results.csv,precision_top_10pct
+Page 2: Customers & Marketing,P2-C2,Rule Top 10 Precision,42.8,churn_model_results.csv,precision_top_10pct
+Page 2: Customers & Marketing,P2-C2,Model Lift,3.702,churn_model_results.csv,lift_vs_random
+Page 2: Customers & Marketing,P2-C4,Avg Daily Spend Before (Targeted),10.38,campaign_results.csv,avg_daily_spend_before
+Page 2: Customers & Marketing,P2-C4,Avg Daily Spend During (Targeted),10.48,campaign_results.csv,avg_daily_spend_during
+Page 2: Customers & Marketing,P2-C4,Campaigns Where Targeted Changed More,16.0,key_metrics.csv,value
+Page 2: Customers & Marketing,P2-Cal,Brier Score,0.0893,calibration_check.csv,brier_score
+Page 2: Customers & Marketing,P2-Cal,Calibration Predicted %,12.7,calibration_check.csv,mean_predicted_pct
+Page 2: Customers & Marketing,P2-Cal,Calibration Actual %,12.8,calibration_check.csv,actual_no_purchase_pct
+Page 3: Product,P3-C1,Popularity Hit Rate,55.0,recommendation_results.csv,hit_rate_at_5
+Page 3: Product,P3-C1,Rules Hit Rate,52.5,recommendation_results.csv,hit_rate_at_5
+Page 3: Product,P3-C1,Most Popular Precision@5,75.8,buy_again_results.csv,precision_at_5_pct
+Page 3: Product,P3-C1,Buy Again Precision@5,79.5,buy_again_results.csv,precision_at_5_pct
+Page 3: Product,P3-C2,Discount Min %,15.9,discount_by_segment.csv,discount_pct
+Page 3: Product,P3-C2,Discount Max %,17.4,discount_by_segment.csv,discount_pct
+Page 3: Product,P3-K1,AB Treatment,329.0,ab_test_plan.csv,value
+Page 3: Product,P3-K1,AB Control,345.0,ab_test_plan.csv,value
+Page 3: Product,P3-K1,AB Baseline Rate,32.6,ab_test_plan.csv,value
+Page 3: Product,P3-K1,AB Smallest Detectable Difference,10.1,ab_test_plan.csv,value
