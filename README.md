@@ -7,8 +7,8 @@
 ![SQL](https://img.shields.io/badge/SQL-DuckDB-2D6A4F)
 ![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)
 
-**Tech Stack:** `SQL (DuckDB)` · `Python` · `pandas` · `NumPy` · `scikit-learn` · `matplotlib` · `openpyxl` · `Google Gemini` · `Gmail SMTP` · `pytest` · `GitHub Actions`
-*(Dashboards are generated directly in Python as 1920x1080 PNG/PDF reports; see [docs/future_scope.md](docs/future_scope.md) for proposed enterprise BI options.)*
+**Tech Stack:** `SQL (DuckDB)` · `Python` · `pandas` · `NumPy` · `scikit-learn` · `matplotlib` · `openpyxl` · `Google Gemini` · `Gmail SMTP` · `pytest` · `GitHub Actions`, `Power BI`
+
 
 ---
 
