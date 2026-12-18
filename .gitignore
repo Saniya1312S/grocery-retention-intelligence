@@ -1,0 +1,34 @@
+# Raw dunnhumby data & local input (never commit)
+data/input/*
+!data/input/.gitkeep
+transaction_data.csv
+causal_data.csv
+product.csv
+hh_demographic.csv
+campaign_desc.csv
+campaign_table.csv
+coupon.csv
+coupon_redempt.csv
+
+# Private household-level outputs (never commit)
+data/output_private/*
+!data/output_private/.gitkeep
+action_list.csv
+dormant_households.csv
+customer_rfm.csv
+customer_features.csv
+
+# Secrets & environment files
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Python & Jupyter
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+outputs/
+*.log
