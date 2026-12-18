@@ -7,8 +7,8 @@
 ![SQL](https://img.shields.io/badge/SQL-DuckDB-2D6A4F)
 ![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)
 
-**Tech Stack:** `SQL (DuckDB)` · `Python` · `pandas` · `NumPy` · `scikit-learn` · `matplotlib` · `openpyxl` · `Google Gemini` · `Gmail SMTP` · `pytest` · `GitHub Actions`
-*(Dashboards are generated directly in Python as 1920x1080 PNG/PDF reports; see [docs/future_scope.md](docs/future_scope.md) for proposed enterprise BI options.)*
+**Tech Stack:** `SQL (DuckDB)` · `Python` · `pandas` · `NumPy` · `scikit-learn` · `matplotlib` · `openpyxl` · `Google Gemini` · `Gmail SMTP` · `pytest` · `GitHub Actions` · `Power BI (build kit: DAX and Power Query)`
+*(Main visuals below are Python-generated 1920x1080 dashboard-style PNG reports; see [powerbi/README.md](powerbi/README.md) for the Power BI Desktop build kit.)*
 
 ---
 
@@ -51,7 +51,7 @@ The pipeline runs in six deterministic steps inside [notebooks/grocery_analytics
 ### Page 2: Customers & Marketing (`dashboard_2_customers_marketing.png`)
 *Business question: Who is at risk in the next 30 days, and did past campaigns prove lift?*
 ![Page 2 Customers and Marketing](docs/images/dashboard_2_customers_marketing.png)
-- **Risk & dormancy split:** 225 High-risk and 449 Medium-risk active households are queued for a 50/50 test, while 255 dormant households (60+ days inactive) sit on a separate win-back list.
+- **Risk & dormancy split:** 225 High-risk and 449 Medium-risk active households are queued for a 50/50 test, while 255 dormant households (60+ days inactive) sit on a separate win-back list. Coupon redemption is 12.3% across 30 campaigns (Campaign 24 is excluded from before/during spend comparison).
 - **Model vs rule:** Logistic Regression achieves 0.843 ROC AUC and 47.4% top-10% precision (3.7x lift over random), outperforming the recency rule (0.763 / 42.8%).
 - **Campaign reality check:** Targeted households already spent more before campaigns started (comparison only, not proof of cause).
 
@@ -59,7 +59,7 @@ The pipeline runs in six deterministic steps inside [notebooks/grocery_analytics
 *Business question: What should we suggest to shoppers, and how do we prove impact?*
 ![Page 3 Product Recommendations and A/B Plan](docs/images/dashboard_3_product.png)
 - **Recommendation benchmark:** Popularity (55.0% hit rate@5) beats association rules (52.5%) for new categories; "Buy Again" (79.5% precision@5) beats Most Popular 5 (75.8%) for replenishment.
-- **Discount depth:** Discounts range from 15.8% (Champions) to 17.3% (Low engagement).
+- **Discount depth:** Discounts range from 15.9% (Champions) to 17.4% (Low engagement).
 - **Controlled A/B plan:** 329 Treatment vs 345 Control households (32.6% actual historical Medium+High baseline no-purchase rate; 10.1 percentage-point smallest detectable difference).
 
 ---
@@ -87,7 +87,7 @@ All expected outcomes below are **hypotheses to test** (or labelled scenarios), 
 | **Separate dormant win-back track** | Dormant households (255, inactive 60+ days) | Track 30-day reactivation rate vs holdout | % placing >= 1 order | *Hypothesis to test:* Tailored win-back offers recover lapsed shoppers without inflating active-segment discounts |
 | **Use Popularity + Buy Again now** | All active households | Online A/B click-through and conversion | Hit rate@5 (**55.0%**) & Precision@5 (**79.5%**) | *Hypothesis to test:* Replenishment reminders drive higher relevance than association rules (**52.5%**) |
 | **Fix targeting before judging campaigns** | CRM / Growth team | Enforce random holdout groups on every campaign | Incremental net spend vs control | Eliminates selection bias observed across all 29 historical campaigns |
-| **Review discount depth by segment** | Category & Finance teams | Margin-weighted discount audit | Discount % (currently **15.8%–17.3%**) | *Hypothesis to test:* Capping deep discounts on Low-engagement shoppers improves contribution margin |
+| **Review discount depth by segment** | Category & Finance teams | Margin-weighted discount audit | Discount % (currently **15.9%–17.4%**) | *Hypothesis to test:* Capping deep discounts on Low-engagement shoppers improves contribution margin |
 
 ---
 
@@ -148,6 +148,7 @@ grocery-retention-intelligence/
 ├── docs/                           # PRD (md/docx/pdf), number audit, interview guide, specs & images
 ├── notebooks/
 │   └── grocery_analytics_final.ipynb  # Single source-of-truth notebook (outputs cleared)
+├── powerbi/                        # Power BI Desktop build kit (DAX, Power Query, theme, page specs, validation)
 ├── sql/                            # 9 numbered, commented SQL files extracted from the notebook
 ├── tests/                          # Synthetic data generator & pytest validation suite
 ├── .env.example                    # Environment variable template (no secrets)
@@ -174,18 +175,22 @@ grocery-retention-intelligence/
 
 ---
 
-## 13. Future Scope
-Proposed Phase 2 (calendar dates, SKU margins, delivery/store operations) and Phase 3 (uplift modelling, experimentation platform, enterprise BI/delivery options) enhancements are documented in [docs/future_scope.md](docs/future_scope.md).
+## 13. Power BI Build Kit
+DAX, Power Query, theme and build steps are provided to rebuild these three pages in Power BI Desktop; the `.pbix` file is built locally by the author and is not included yet. See [powerbi/README.md](powerbi/README.md) and [powerbi/BUILD_GUIDE.md](powerbi/BUILD_GUIDE.md).
 
 ---
 
-## 14. Interview Cheat Sheet
+## 14. Future Scope
+Proposed Phase 2 (calendar dates, SKU margins, delivery/store operations) and Phase 3 (uplift modelling, experimentation platform, enterprise service deployment) enhancements are documented in [docs/future_scope.md](docs/future_scope.md).
+
+---
+
+## 15. Interview Cheat Sheet
 - **30-second pitch, 2-minute walkthrough, and 8 Q&As** (why 30 days, leakage prevention, why popularity won, why no causal claim, Gemini guardrails, Gmail dry-run, real-data upgrades, first A/B test) are in [docs/interview_guide.md](docs/interview_guide.md).
 - Every cited figure is traced to its CSV and column in [docs/number_audit.md](docs/number_audit.md).
 
 ---
 
-
-## 15. About Me
+## 16. About Me
 **Saniya Saratkar** — Aspiring Data Analyst focused on turning messy transactional data into explainable retention models, SQL pipelines, and decision-ready stakeholder reports.
 GitHub: [https://github.com/Saniya1312S](https://github.com/Saniya1312S)

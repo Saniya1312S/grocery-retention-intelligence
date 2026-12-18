@@ -63,7 +63,7 @@ In premium grocery and quick-commerce, customer acquisition costs are high while
 | **Growth / CRM Manager** | Who is slipping in the next 30 days? Which group gets an offer vs a reminder? | Page 2 Dashboard, Action Summary, A/B Test Plan |
 | **Category Manager** | Which categories drive core sales? Do association rules beat popularity? | Page 1 & Page 3 Dashboards, Category KPIs |
 | **Operations / Store Lead** | Are store-level sales and basket sizes stable across 30-day periods? | `kpi_period.csv`, `kpi_store.csv`, Page 1 Dashboard |
-| **Finance / Margin Lead** | How deep are discounts by segment (15.8%–17.3%) and category? | Page 3 Discount Chart, `discount_by_segment.csv` |
+| **Finance / Margin Lead** | How deep are discounts by segment (15.9%–17.4%) and category? | Page 3 Discount Chart, `discount_by_segment.csv` |
 | **Executive Leadership** | What is the 1-page summary, what worked, and what is the next experiment? | Weekly Gmail Summary (`sample_email.png`), `dashboards.pdf` |
 
 ---
@@ -161,12 +161,12 @@ DuckDB executes all analytical queries against a unified `sales` view (`sql/01_s
 ### What Worked vs What Did NOT Work
 - **Worked:** Logistic Regression outperformed the recency rule across every metric; **Buy Again** achieved **79.5% precision@5** vs **75.8%** for Most Popular 5.
 - **Did NOT Work (Association Rules):** Association rules achieved **52.5% hit rate@5** vs **55.0%** for simple Popularity on new-category discovery.
-- **Did NOT Work (Historical Campaign Attribution):** Across 29 campaigns (12.3% coupon redemption), targeted households spent more *before* campaigns began (~\$10.38/day vs ~\$4.40/day). Targeted spend changed more in 16 of 29 campaigns, which is **comparison only, not proof of cause**.
+- **Did NOT Work (Historical Campaign Attribution):** Across 29 analysed campaigns (with 12.3% coupon redemption across all 30 campaigns; Campaign 24 is outside the before/during window), targeted households spent more *before* campaigns began (~\$10.38/day vs ~\$4.40/day). Targeted spend changed more in 16 of 29 campaigns, which is **comparison only, not proof of cause**.
 
 ---
 
 ## 10. Dashboard Specification & Visual Outputs
-Three 1920x1080 corporate BI-style dashboards (`dashboards.pdf` and `docs/images/`) are generated directly from aggregated tables:
+Three 1920x1080 dashboard-style PNG reports (`dashboards.pdf` and `docs/images/`) are generated directly from aggregated tables. In addition, a complete **Power BI Desktop Build Kit** (`powerbi/`) provides Power Query M scripts, DAX measures, a JSON theme, `1280x720` page specs, and `validation_values.csv` so the same three pages can be rebuilt locally in Power BI Desktop (the `.pbix` file is built locally by the author and is not included yet).
 
 ![Figure 4: Dashboard Page 1 — Sales Overview](docs/images/dashboard_1_sales.png)
 
@@ -215,7 +215,7 @@ Three 1920x1080 corporate BI-style dashboards (`dashboards.pdf` and `docs/images
 
 ## 15. Roadmap & Future Scope (Proposed Options Only)
 - **Phase 2 (Real Company Data):** Calendar timestamps for seasonality, SKU-level gross margin, and store/delivery operational metrics (stockouts, late deliveries).
-- **Phase 3 (Advanced & Enterprise):** Causal uplift modelling, automated CRM journeys, perishables demand forecasting, experimentation platform integration, and enterprise BI/delivery options such as **Power BI** dashboards and **SharePoint** report publishing.
+- **Phase 3 (Advanced & Enterprise):** Causal uplift modelling, automated CRM journeys, perishables demand forecasting, experimentation platform integration, and enterprise deployment of the locally built Power BI Desktop report (`powerbi/`) to **Power BI Service** and **SharePoint**.
 
 ---
 
@@ -231,6 +231,7 @@ Three 1920x1080 corporate BI-style dashboards (`dashboards.pdf` and `docs/images
 - Notebook: `notebooks/grocery_analytics_final.ipynb`
 - SQL Queries: `sql/01_sales_kpis.sql` through `sql/09_discount_analysis.sql`
 - Aggregated Outputs: 17 deterministic CSVs + `risk_summary.csv` in `data/output_aggregated/`
+- Power BI Build Kit: `powerbi/` (`README.md`, `BUILD_GUIDE.md`, `powerquery/load_tables.m`, `model/data_model.md`, `dax/measures.dax`, `dax/calculated_columns.dax`, `theme/grocery_theme.json`, `pages/*.md`, `validation/validation_values.csv`, `validation/VALIDATION_CHECKLIST.md`; `.pbix` built locally by author, not included yet)
 - Tests & CI: `tests/make_sample_data.py`, `tests/test_outputs.py`, `.github/workflows/ci.yml`
 
 ### Appendix C: Reproducibility Summary
