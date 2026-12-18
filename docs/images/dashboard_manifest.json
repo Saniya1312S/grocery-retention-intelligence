@@ -1,0 +1,127 @@
+{
+  "total_sales": {
+    "value": 8057463.08,
+    "csv": "kpi_overall.csv",
+    "column": "total_sales"
+  },
+  "baskets": {
+    "value": 275892,
+    "csv": "kpi_overall.csv",
+    "column": "baskets"
+  },
+  "households": {
+    "value": 2500,
+    "csv": "kpi_overall.csv",
+    "column": "households"
+  },
+  "avg_basket_value": {
+    "value": 29.21,
+    "csv": "kpi_overall.csv",
+    "column": "avg_basket_value"
+  },
+  "total_discount": {
+    "value": 1438191.84,
+    "csv": "kpi_overall.csv",
+    "column": "total_discount"
+  },
+  "discount_rate_pct": {
+    "value": 15.1,
+    "csv": "key_metrics.csv",
+    "column": "value"
+  },
+  "top_20_pct_sales": {
+    "value": 53.0,
+    "csv": "key_metrics.csv",
+    "column": "value"
+  },
+  "champions_household_pct": {
+    "value": 31.0,
+    "csv": "segment_summary.csv",
+    "column": "household_pct"
+  },
+  "champions_sales_pct": {
+    "value": 60.2,
+    "csv": "segment_summary.csv",
+    "column": "sales_pct"
+  },
+  "high_risk_households": {
+    "value": 225,
+    "csv": "risk_summary.csv",
+    "column": "households"
+  },
+  "medium_risk_households": {
+    "value": 449,
+    "csv": "risk_summary.csv",
+    "column": "households"
+  },
+  "dormant_households": {
+    "value": 255,
+    "csv": "key_metrics.csv",
+    "column": "value"
+  },
+  "coupon_redemption_pct": {
+    "value": 12.3,
+    "csv": "key_metrics.csv",
+    "column": "value"
+  },
+  "model_roc_auc": {
+    "value": 0.843,
+    "csv": "churn_model_results.csv",
+    "column": "roc_auc"
+  },
+  "baseline_roc_auc": {
+    "value": 0.763,
+    "csv": "churn_model_results.csv",
+    "column": "roc_auc"
+  },
+  "model_precision_top_10_pct": {
+    "value": 47.4,
+    "csv": "churn_model_results.csv",
+    "column": "precision_top_10pct"
+  },
+  "baseline_precision_top_10_pct": {
+    "value": 42.8,
+    "csv": "churn_model_results.csv",
+    "column": "precision_top_10pct"
+  },
+  "popularity_hit_rate_at_5_pct": {
+    "value": 55.0,
+    "csv": "recommendation_results.csv",
+    "column": "hit_rate_at_5"
+  },
+  "rules_hit_rate_at_5_pct": {
+    "value": 52.5,
+    "csv": "recommendation_results.csv",
+    "column": "hit_rate_at_5"
+  },
+  "most_popular_precision_at_5_pct": {
+    "value": 75.8,
+    "csv": "buy_again_results.csv",
+    "column": "precision_at_5_pct"
+  },
+  "buy_again_precision_at_5_pct": {
+    "value": 79.5,
+    "csv": "buy_again_results.csv",
+    "column": "precision_at_5_pct"
+  },
+  "ab_treatment_households": {
+    "value": 329,
+    "csv": "ab_test_plan.csv",
+    "column": "value"
+  },
+  "ab_control_households": {
+    "value": 345,
+    "csv": "ab_test_plan.csv",
+    "column": "value"
+  },
+  "ab_baseline_rate_pct": {
+    "value": 32.7,
+    "csv": "ab_test_plan.csv",
+    "column": "value"
+  },
+  "ab_mde_pp": {
+    "value": 10.1,
+    "csv": "ab_test_plan.csv",
+    "column": "value"
+  }
+}

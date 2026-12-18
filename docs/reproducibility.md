@@ -31,3 +31,9 @@ The full raw-data notebook was executed **twice** (`Run 1` and `Run 2`). All 17 
 | `discount_by_segment.csv` | **Tie-Break Shift** | Byte-identical | Reflects the 5-household boundary shift in `segment_summary.csv` |
 | `kpi_category.csv` | **Tie-Order Only** | Byte-identical | 4 tied-sales rows ordered differently before secondary `ORDER BY department, commodity_desc` was added |
 | `kpi_store.csv` | **Tie-Order Only** | Byte-identical | 5 tied-sales rows ($3.29 and $1.00) ordered differently before secondary `ORDER BY store_id` was added |
+
+## 3. Independent Plain-Pandas Check & Basket Count Reconciliation (276,484 vs 275,892)
+An independent plain-pandas script (no DuckDB) executed against raw `transaction_data.csv` confirmed exact agreement with `kpi_overall.csv` and `key_metrics.csv`:
+- **Raw rows vs cleaned rows:** `2,595,732` raw rows -> `2,581,333` cleaned rows (**14,399** zero-quantity and zero-sales void lines removed per `cleaning_log.csv`).
+- **Raw baskets vs cleaned baskets:** `276,484` distinct `basket_id`s in raw `transaction_data.csv` -> **275,892** distinct `basket_id`s after cleaning. The **592-basket difference** occurs because those 592 baskets consisted *exclusively* of zero-quantity and zero-sales lines that were dropped during Step 3 cleaning.
+- **Plain-pandas headline totals:** `total_sales = $8,057,463.08`, `households = 2,500`, `avg_basket_value = $29.21`, `total_discount = $1,438,191.84`, `discount_pct = 15.1%` — all matching `kpi_overall.csv` and `key_metrics.csv` exactly.

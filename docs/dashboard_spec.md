@@ -35,5 +35,5 @@ This specification documents the 3-page corporate BI-style report generated as 1
 | Bar Chart: Recommendation Evaluation | `recommendation_results.csv`, `buy_again_results.csv` | `hit_rate_at_5` (`%`) & `precision_at_5_pct` (`%`) |
 | Table: Top Bought-Together Pairs | `recommendation_rules.csv` | Top 7 rows: `item_a`, `item_b`, `confidence` (`%`), `lift` (`x`) |
 | Horizontal Bar: Discount Rate by Segment | `discount_by_segment.csv` | `segment` vs `discount_pct` (`%`) |
-| Card: Controlled A/B Test Plan | `ab_test_plan.csv` | Target, split (`329` vs `345`), baseline (`31.9%`), MDE (`10.1 pp`) |
+| Card: Controlled A/B Test Plan | `ab_test_plan.csv` | Target, split (`329` vs `345`), baseline (`32.7%`), MDE (`10.1 pp`) |
 | Card: Product Recommendations | `buy_again_results.csv`, `recommendation_results.csv` | 3-point product action summary |

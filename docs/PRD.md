@@ -9,7 +9,7 @@
 |---|---|
 | **Document Title** | Grocery Retention Intelligence — Product & Business Requirements Document |
 | **Version** | 1.0 (Deterministic Baseline) |
-| **Author** | Saniya Sradkar |
+| **Author** | Saniya Saratkar |
 | **Date** | 2026-12-18 |
 | **Data Source** | dunnhumby *The Complete Journey* (public, anonymised US frequent-shopper panel) |
 | **Status** | Portfolio & Pre-Pilot Specification (A/B test planned; email dry-run tested) |
@@ -181,7 +181,7 @@ Three 1920x1080 corporate BI-style dashboards (`dashboards.pdf` and `docs/images
 | Priority | Action | Target Group | Success Metric | Hypothesis / Scenario (Not a Proven Result) |
 |---|---|---|---|---|
 | **P1** | Protect Champions with priority service | 775 Champions | 30-day repeat rate & basket value | *Hypothesis:* Frictionless fulfilment retains 60.2% of sales without deeper discounts |
-| **P1** | Launch 50/50 risk-ranked reminder pilot | 674 Medium/High-risk active | 30-day no-purchase rate (31.9% baseline) | *SCENARIO (assumption):* 10.1 pp MDE detectable in 1 cohort; 4.0 pp requires ~1,860/group |
+| **P1** | Launch 50/50 risk-ranked reminder pilot | 674 Medium/High-risk active | 30-day no-purchase rate (32.7% baseline) | *SCENARIO (assumption):* 10.1 pp MDE detectable in 1 cohort; 4.0 pp requires ~1,880/group |
 | **P2** | Separate dormant win-back track | 255 Dormant (60+ days) | % returning within 30 days | *Hypothesis:* Dedicated win-back avoids subsidising active shoppers |
 | **P2** | Deploy Popularity + Buy Again | All active shoppers | Hit rate@5 (55.0%) & Precision@5 (79.5%) | *Hypothesis:* Simpler rules deliver higher relevance than association rules (52.5%) |
 | **P3** | Audit segment discount depth | Low engagement (17.3%) & Frequent (17.1%) | Margin-adjusted discount % | *Hypothesis:* Capping non-targeted discounts improves net contribution |
@@ -190,8 +190,9 @@ Three 1920x1080 corporate BI-style dashboards (`dashboards.pdf` and `docs/images
 
 ## 12. A/B Test Design (Plan Only — Not Yet Executed)
 - **Groups:** 50/50 random split (fixed seed `42`) of Medium-risk (449) and High-risk (225) active households -> **329 Treatment** vs **345 Control** (`ab_test_plan.csv`).
-- **Primary Metric:** 30-day no-purchase rate (expected Control baseline: **31.9%**; lower is better).
-- **Minimum Detectable Effect (MDE):** **10.1 percentage points** at 80% power, alpha = 0.05.
+- **Primary Metric:** 30-day no-purchase rate (actual historical Medium+High baseline: **32.7%** from `calibration_check.csv` / `ab_test_plan.csv`; lower is better).
+- **Minimum Detectable Effect (MDE):** **10.1 percentage points** (`2.8 * sqrt(p * (1 - p) * (1/n1 + 1/n2))`, where the `2.8` factor approximates 5% two-sided significance and 80% statistical power).
+- **Calibration Check:** Overall mean predicted risk (**12.7%**) closely matches the actual 30-day no-purchase rate (**12.8%**), with a Brier score of **0.0893** (Low: 4.5% vs 4.3%; Medium: 24.8% vs 25.8%; High: 45.4% vs 46.4%).
 - **Guardrails & Operational Discipline:** No early peeking before day 30; isolate test households from overlapping promotions; monitor discount cost and opt-out rates.
 
 ---

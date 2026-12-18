@@ -102,3 +102,48 @@ def test_no_secret_like_strings_in_repo():
             txt = p.read_text(encoding="utf-8", errors="ignore")
             assert ("AI" + "za") not in txt, f"Google API key pattern found in {p}"
             assert not re.search(r"GEMINI_API_KEY=[A-Za-z0-9_\-]{10,}", txt), f"GEMINI_API_KEY value found in {p}"
+
+
+def test_dashboard_manifest_matches_csvs():
+    """Verify every number in dashboard_manifest.json matches data/output_aggregated CSVs."""
+    import json
+    manifest_path = REPO_ROOT / "docs" / "images" / "dashboard_manifest.json"
+    assert manifest_path.exists(), "dashboard_manifest.json missing"
+    m = json.loads(manifest_path.read_text(encoding="utf-8"))
+
+    kpi = pd.read_csv(AGG_DIR / "kpi_overall.csv").iloc[0]
+    assert m["total_sales"]["value"] == round(float(kpi["total_sales"]), 2)
+    assert m["baskets"]["value"] == int(kpi["baskets"])
+    assert m["households"]["value"] == int(kpi["households"])
+    assert m["avg_basket_value"]["value"] == round(float(kpi["avg_basket_value"]), 2)
+    assert m["total_discount"]["value"] == round(float(kpi["total_discount"]), 2)
+
+    km = pd.read_csv(AGG_DIR / "key_metrics.csv").set_index("metric")["value"]
+    assert m["discount_rate_pct"]["value"] == round(float(km["Discounts as % of sales before discount"]), 1)
+    assert m["top_20_pct_sales"]["value"] == round(float(km["% of sales from top 20% of households"]), 1)
+    assert m["dormant_households"]["value"] == int(km["Dormant households (no purchase in 60+ days)"])
+    assert m["coupon_redemption_pct"]["value"] == round(float(km["Coupon redemption % (household-campaign targets)"]), 1)
+
+    seg = pd.read_csv(AGG_DIR / "segment_summary.csv").set_index("segment")
+    assert m["champions_household_pct"]["value"] == round(float(seg.loc["Champions", "household_pct"]), 1)
+    assert m["champions_sales_pct"]["value"] == round(float(seg.loc["Champions", "sales_pct"]), 1)
+
+    churn = pd.read_csv(AGG_DIR / "churn_model_results.csv")
+    assert m["baseline_roc_auc"]["value"] == round(float(churn.iloc[0]["roc_auc"]), 3)
+    assert m["model_roc_auc"]["value"] == round(float(churn.iloc[1]["roc_auc"]), 3)
+    assert m["baseline_precision_top_10_pct"]["value"] == round(float(churn.iloc[0]["precision_top_10pct"]) * 100, 1)
+    assert m["model_precision_top_10_pct"]["value"] == round(float(churn.iloc[1]["precision_top_10pct"]) * 100, 1)
+
+    rec = pd.read_csv(AGG_DIR / "recommendation_results.csv").set_index("method")["hit_rate_at_5"]
+    assert m["popularity_hit_rate_at_5_pct"]["value"] == round(float(rec["Popularity baseline"]) * 100, 1)
+    assert m["rules_hit_rate_at_5_pct"]["value"] == round(float(rec["Association rules"]) * 100, 1)
+
+    ba = pd.read_csv(AGG_DIR / "buy_again_results.csv").set_index("method")["precision_at_5_pct"]
+    assert m["most_popular_precision_at_5_pct"]["value"] == round(float(ba["Most popular 5"]), 1)
+    assert m["buy_again_precision_at_5_pct"]["value"] == round(float(ba["Buy again (own top 5)"]), 1)
+
+    ab = pd.read_csv(AGG_DIR / "ab_test_plan.csv").set_index("item")["value"]
+    assert m["ab_treatment_households"]["value"] == int(float(ab["Treatment households"]))
+    assert m["ab_control_households"]["value"] == int(float(ab["Control households"]))
+    assert m["ab_baseline_rate_pct"]["value"] == round(float(ab["Expected rate without action %"]), 1)
+    assert m["ab_mde_pp"]["value"] == round(float(ab["Smallest detectable difference (percentage points)"]), 1)
