@@ -7,8 +7,8 @@
 ![SQL](https://img.shields.io/badge/SQL-DuckDB-2D6A4F)
 ![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)
 
-**Tech Stack:** `SQL (DuckDB)` · `Python` · `pandas` · `NumPy` · `scikit-learn` · `matplotlib` · `openpyxl` · `Google Gemini` · `Gmail SMTP` · `pytest` · `GitHub Actions` · `Power BI (build kit: DAX and Power Query)`
-*(Power BI Desktop build files are in [powerbi/README.md](powerbi/README.md); the `.pbix` file is built locally by the author and is not included yet.)*
+**Tech Stack:** `SQL (DuckDB)` · `Python` · `pandas` · `NumPy` · `scikit-learn` · `matplotlib` · `openpyxl` · `Google Gemini` · `Gmail SMTP` · `pytest` · `GitHub Actions` · `Power BI `
+
 
 ---
 
