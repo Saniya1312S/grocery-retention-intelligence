@@ -1,0 +1,59 @@
+campaign,description,customer_group,households,avg_daily_spend_before,avg_daily_spend_during
+1,TypeB,Not targeted,2487,4.91,4.96
+1,TypeB,Targeted,13,6.39,7.6
+2,TypeB,Not targeted,2452,4.87,4.89
+2,TypeB,Targeted,48,7.25,7.32
+3,TypeC,Not targeted,2488,4.89,4.93
+3,TypeC,Targeted,12,12.95,12.51
+4,TypeB,Not targeted,2419,4.83,4.75
+4,TypeB,Targeted,81,9.55,9.92
+5,TypeB,Not targeted,2334,4.39,4.49
+5,TypeB,Targeted,166,12.2,12.38
+6,TypeC,Not targeted,2435,4.7,4.86
+6,TypeC,Targeted,65,14.57,14.73
+7,TypeB,Not targeted,2302,4.47,4.67
+7,TypeB,Targeted,198,10.28,10.67
+8,TypeA,Not targeted,1424,2.61,2.81
+8,TypeA,Targeted,1076,8.08,8.02
+9,TypeB,Not targeted,2324,4.75,4.8
+9,TypeB,Targeted,176,8.93,8.22
+10,TypeB,Not targeted,2377,4.75,4.81
+10,TypeB,Targeted,123,11.7,10.97
+11,TypeB,Not targeted,2286,4.54,4.46
+11,TypeB,Targeted,214,11.26,10.52
+12,TypeB,Not targeted,2330,4.64,4.57
+12,TypeB,Targeted,170,11.62,11.55
+13,TypeA,Not targeted,1423,2.6,2.5
+13,TypeA,Targeted,1077,8.31,8.05
+14,TypeC,Not targeted,2276,4.34,4.31
+14,TypeC,Targeted,224,11.46,11.48
+15,TypeC,Not targeted,2483,4.99,5.15
+15,TypeC,Targeted,17,7.82,7.27
+16,TypeB,Not targeted,2312,4.29,4.55
+16,TypeB,Targeted,188,11.99,11.79
+17,TypeB,Not targeted,2298,4.34,4.59
+17,TypeB,Targeted,202,11.46,11.1
+18,TypeA,Not targeted,1367,2.5,2.85
+18,TypeA,Targeted,1133,7.78,8.4
+19,TypeB,Not targeted,2370,4.67,4.89
+19,TypeB,Targeted,130,10.51,11.11
+20,TypeC,Not targeted,2256,4.4,4.51
+20,TypeC,Targeted,244,11.6,12.45
+21,TypeB,Not targeted,2435,4.89,5.18
+21,TypeB,Targeted,65,12.79,13.96
+22,TypeB,Not targeted,2224,4.36,4.61
+22,TypeB,Targeted,276,11.07,11.83
+23,TypeB,Not targeted,2317,4.59,4.65
+23,TypeB,Targeted,183,14.08,13.72
+25,TypeB,Not targeted,2313,4.59,4.68
+25,TypeB,Targeted,187,14.15,13.84
+26,TypeA,Not targeted,2168,4.19,4.42
+26,TypeA,Targeted,332,7.56,7.9
+27,TypeC,Not targeted,2488,4.61,4.92
+27,TypeC,Targeted,12,9.69,10.4
+28,TypeB,Not targeted,2483,4.68,4.91
+28,TypeB,Targeted,17,10.46,10.75
+29,TypeB,Not targeted,2382,4.75,4.79
+29,TypeB,Targeted,118,7.8,7.96
+30,TypeA,Not targeted,2139,4.48,4.46
+30,TypeA,Targeted,361,7.72,7.54
