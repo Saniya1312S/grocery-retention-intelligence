@@ -1,0 +1,13 @@
+table,action,rows
+transaction_data,exact duplicate rows removed,0
+product,exact duplicate rows removed,0
+hh_demographic,exact duplicate rows removed,0
+campaign_desc,exact duplicate rows removed,0
+campaign_table,exact duplicate rows removed,0
+coupon,exact duplicate rows removed,5164
+coupon_redempt,exact duplicate rows removed,0
+product,empty department set to UNKNOWN,15
+product,empty commodity_desc set to UNKNOWN,15
+transaction_data,lines with zero quantity and zero sales removed,14399
+transaction_data,"lines with quantity above 100 (kept, flagged)",23136
+transaction_data,"fuel or miscellaneous lines (kept, flagged)",28052

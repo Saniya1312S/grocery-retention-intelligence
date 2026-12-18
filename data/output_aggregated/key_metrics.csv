@@ -1,0 +1,16 @@
+metric,value
+Discounts as % of sales before discount,15.1
+% of sales from top 20% of households,53.0
+Dormant households (no purchase in 60+ days),255.0
+% of test rows with no purchase in next 30 days,12.8
+Association rules hit rate@5 %,52.5
+Popularity hit rate@5 %,55.0
+Coupon redemption % (household-campaign targets),12.3
+Campaigns where targeted spend changed more than non-targeted,16.0
+Campaigns analysed,29.0
+Baseline ROC AUC,0.763
+Model ROC AUC,0.843
+Baseline precision in top 10% (%),42.8
+Model precision in top 10% (%),47.4
+Model: % of all at-risk cases found in top 10%,37.0
+Model lift over random contact (times),3.7
